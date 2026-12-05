@@ -1,7 +1,7 @@
 export const en = {
   metaTitle: "MedCode — Biology × AI Software Factory",
   metaDescription:
-    "MedCode — Biology × AI Software Factory. A lab or a clinic combines the software it runs. The factory configures each app. The agent uses OpenAI tokens.",
+    "MedCode — Biology × AI Software Factory. A lab or a clinic combines the software it runs. The factory configures each app.",
   skip: "Skip to content",
   opensNew: "opens in a new tab",
   lang: {
@@ -33,7 +33,7 @@ export const en = {
     next: "Next apps",
     searchTitle: "Name the need and the equipment.",
     searchLede:
-      "The agent suggests the apps that fit. Analysis and the creation of new software run on OpenAI tokens.",
+      "The agent suggests the apps that fit. If none of them fit, it opens a workspace in the Cellinone layout.",
     needsLabel: "What you need",
     needsPlaceholder: "Segment cells and measure ATP. Keep the raw files in the lab.",
     makerLabel: "Microscope and equipment",
@@ -48,12 +48,42 @@ export const en = {
     loading: "Suggesting software…",
     resultsTitle: "Suggested apps",
     empty: "The shelf does not have a close match.",
-    bespoke: "Create a semi-bespoke app",
-    bespokeTitle: "Semi-bespoke software",
-    bespokeLede:
-      "The factory writes the spec for this bench. OpenAI tokens run the analysis and the creation.",
-    openai:
-      "OpenAI tokens run the agent that analyses this request and creates the software.",
+    created:
+      "Nothing on the shelf fits this order. A workspace in the Cellinone layout is ready.",
+    use: "Use",
+    mic: "Dictate",
+    micStop: "Stop",
+    micListening: "Listening…",
+    micWorking: "Transcribing…",
+    micDenied: "The microphone is blocked.",
+    micMissing: "This browser has no microphone.",
+    micUnconfigured: "Transcription is not configured on the server.",
+    micFailed: "Transcription did not complete.",
+    micEmpty: "No speech was heard.",
+    bespokeTitle: "Site spec",
+    bespokeLede: "The spec for this bench. The workspace above is what you run.",
+    workspace: {
+      close: "Close",
+      sample: "Sample field. This is not a file from your microscope.",
+      channels: "Channels",
+      dapi: "DAPI",
+      gfp: "GFP",
+      rfp: "RFP",
+      segment: "Segment",
+      cells: "Cells",
+      fret: "FRET ratio",
+      ratio: "CFP / YFP",
+      export: "Export measurements",
+      notes: "Bench notes",
+      notesPlaceholder: "Dictate a note. It stays in this browser.",
+      onPrem: "On premises",
+      visit: "Visit note",
+      role: "Role",
+      rolePlaceholder: "Who is writing",
+      chartPlaceholder: "Dictate the visit note.",
+      customKicker: "Created for this order",
+      catalogKicker: "Registered software",
+    },
     apps: {
       cellinone: {
         name: "Cellinone",
@@ -437,7 +467,7 @@ export const en = {
       title: "Platform",
       paragraphs: [
         "MedCode is where a lab or a clinic combines the apps it runs. Pro can store YAML specs in the cloud. Raw microscopy images and patient records stay in the building and are never used to train AI models.",
-        "The agent that reads the need and creates semi-bespoke software runs on OpenAI tokens. Each app still deploys on premises.",
+        "The agent that reads the need builds the workspace for that site. Each app still deploys on premises.",
       ],
     },
     revenue: {

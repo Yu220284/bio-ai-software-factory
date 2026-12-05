@@ -3,7 +3,7 @@ import type { Copy } from "@/lib/copy/en";
 export const ja: Copy = {
   metaTitle: "MedCode — 生物学 × AI ソフトウェア工場",
   metaDescription:
-    "MedCode — 生物学 × AI ソフトウェア工場。研究室やクリニックが使うソフトウェアを組み合わせるストアです。工場が各アプリを構成します。エージェントは OpenAI のトークンで動きます。",
+    "MedCode — 生物学 × AI ソフトウェア工場。研究室やクリニックが使うソフトウェアを組み合わせるストアです。工場が各アプリを構成します。",
   skip: "本文へ進む",
   opensNew: "新しいタブで開く",
   lang: {
@@ -35,7 +35,7 @@ export const ja: Copy = {
     next: "次のアプリ",
     searchTitle: "必要なことと、機器を書く。",
     searchLede:
-      "エージェントが合うアプリを提案します。分析と、新しいソフトウェアの作成は、OpenAI のトークンで動きます。",
+      "エージェントが合うアプリを提案します。棚に合うものがなければ、Cellinone と同じ画面構成の作業環境を開きます。",
     needsLabel: "必要なこと",
     needsPlaceholder: "細胞を分け、ATP を測る。生ファイルは研究室に残す。",
     makerLabel: "顕微鏡と機器",
@@ -50,12 +50,41 @@ export const ja: Copy = {
     loading: "提案しています…",
     resultsTitle: "提案されたアプリ",
     empty: "棚に、近いものはありません。",
-    bespoke: "セミオーダーのアプリを作る",
-    bespokeTitle: "セミオーダーのソフトウェア",
-    bespokeLede:
-      "工場が、この実験台の仕様を書きます。分析と作成は OpenAI のトークンで動きます。",
-    openai:
-      "OpenAI のトークンが、この依頼を分析し、ソフトウェアを作るエージェントを動かします。",
+    created: "この依頼に合う登録ソフトウェアはありません。Cellinone と同じ画面構成の作業環境を用意しました。",
+    use: "使う",
+    mic: "マイクで入力",
+    micStop: "停止",
+    micListening: "聞いています…",
+    micWorking: "文字にしています…",
+    micDenied: "マイクが許可されていません。",
+    micMissing: "このブラウザにはマイクがありません。",
+    micUnconfigured: "文字起こしは、サーバーに設定されていません。",
+    micFailed: "文字起こしが完了しませんでした。",
+    micEmpty: "音声が聞き取れませんでした。",
+    bespokeTitle: "施設の仕様",
+    bespokeLede: "この実験台の仕様です。動かすのは、上の作業環境です。",
+    workspace: {
+      close: "閉じる",
+      sample: "サンプル視野です。お使いの顕微鏡のファイルではありません。",
+      channels: "チャンネル",
+      dapi: "DAPI",
+      gfp: "GFP",
+      rfp: "RFP",
+      segment: "セグメンテーション",
+      cells: "細胞",
+      fret: "FRET 比",
+      ratio: "CFP / YFP",
+      export: "計測を書き出す",
+      notes: "実験ノート",
+      notesPlaceholder: "メモを音声で残せます。このブラウザの中だけに残ります。",
+      onPrem: "オンプレミス",
+      visit: "受診メモ",
+      role: "役割",
+      rolePlaceholder: "記入する人",
+      chartPlaceholder: "受診メモを音声で残せます。",
+      customKicker: "この依頼のために作成",
+      catalogKicker: "登録ソフトウェア",
+    },
     apps: {
       cellinone: {
         name: "Cellinone",
@@ -436,7 +465,7 @@ export const ja: Copy = {
       title: "プラットフォーム",
       paragraphs: [
         "MedCode は、研究室やクリニックが使うアプリを組み合わせる場所です。Pro は YAML 仕様をクラウドに置けます。顕微鏡の生画像と患者の記録は建物の中に残り、AI モデルの学習には使いません。",
-        "ニーズを読み、セミオーダーのソフトウェアを作るエージェントは、OpenAI のトークンで動きます。各アプリの配備は、施設内のままです。",
+        "ニーズを読んだエージェントが、その施設の作業環境を作ります。各アプリの配備は、施設内のままです。",
       ],
     },
     revenue: {
