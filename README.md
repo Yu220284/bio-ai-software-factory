@@ -34,18 +34,20 @@ Go-to-market starts with university bio-imaging labs in Singapore and California
 
 ```bash
 npm install
+cp .env.example .env.local
 npm run dev
 ```
 
 Open [http://127.0.0.1:3847](http://127.0.0.1:3847). The dev server listens on port 3847, on all interfaces. `allowedDevOrigins` includes `127.0.0.1` so that URL can hydrate.
 
-Production build (static export):
+`.env.local` is gitignored (`.env*.local`). Leave the values empty and the site still builds and runs. Sign-in and checkout then say they are not configured. No real secrets belong in the repo.
+
+Production build is a normal Next.js server build. It does not write a static `out/` directory.
 
 ```bash
 npm run build
+npm start
 ```
-
-`output: 'export'` writes the site to `out/`. No environment variables. No backend. No secrets.
 
 ## Language
 
@@ -61,22 +63,54 @@ The page is English. The header switches to Japanese and stores the choice in `l
 
 ## Maintainer notes
 
-The university license dollar band (USD 15,000–40,000) is illustrative. The instrument count — 294 instruments; Singapore 96 / 10 facilities; California 198 / 16 — is our estimate from public core facility lists, December 2026. It is not a TAM.
+Pro is the published band $29–$99 per month. Stripe test checkout charges the $29 floor of that band. The Lab / Clinic band (USD 15,000–40,000 per year, per site) is illustrative and is not charged. The instrument count — 294 instruments; Singapore 96 / 10 facilities; California 198 / 16 — is our estimate from public core facility lists, December 2026. It is not a TAM.
 
 Contact on the page is Yu Iwase, Founder, Kitasato University: [github.com/Yu220284](https://github.com/Yu220284). The Cellinone link is [https://cellinone.com](https://cellinone.com) only.
 
+## Auth and saved specs
+
+Google sign-in uses Supabase Auth. The header shows sign-in and sign-out. If the Supabase URL or anon key is missing, the header says sign-in is not configured and does not throw.
+
+1. Copy `.env.example` to `.env.local`.
+2. Set `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY`.
+3. In the Supabase dashboard, enable the Google provider.
+4. Set the redirect URL to `<NEXT_PUBLIC_SITE_URL>/auth/callback`. Locally that is `http://127.0.0.1:3847/auth/callback`.
+5. Run `supabase/migrations/20261205082833_specs.sql` on that project (SQL editor or `supabase db push`). The table is `public.specs` (`lab` or `clinic`), with row level security so a signed-in user can select, insert, update, and delete only their own rows.
+
+`lib/specs.ts` exports a client-only helper:
+
+```ts
+saveSpec({ kind, name, yaml }: { kind: "lab" | "clinic"; name: string; yaml: string })
+```
+
+Call it from a Client Component. The dashboard semi-bespoke spec uses `saveSpec({ kind: "lab", name, yaml })`. A clinic configurator can later call `saveSpec({ kind: "clinic", name, yaml })`. Do not import it from a Server Component or a route handler.
+
+Session refresh lives in `proxy.ts` (`export async function proxy`). It calls `supabase.auth.getClaims()`. If the Supabase URL or anon key is missing, the proxy returns `NextResponse.next()` and does not throw.
+
+## Checkout
+
+`POST /api/checkout` opens Stripe Checkout in test mode for the **Pro** plan. The published Pro band is $29–$99 per month. The route sends inline `price_data` at the floor: 2900 cents, USD, recurring monthly. The product name says illustrative / test mode.
+
+- Set `STRIPE_SECRET_KEY` to a key that starts with `sk_test_`. Any other secret returns HTTP 400.
+- If `STRIPE_SECRET_KEY` is missing, the route returns HTTP 503 and the button says checkout is not configured.
+- The Lab / Clinic band (USD 15,000–40,000 per year) is illustrative copy. This route never charges it.
+- `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY` is the matching test publishable key. This checkout creates the session on the server and redirects to Stripe, so the button does not load Stripe.js.
+- `NEXT_PUBLIC_SITE_URL` is the origin for the success and cancel URLs (`/billing/success`, `/billing/cancel`).
+
 ## Deploy
 
-The site is a static Next.js export and can be hosted on Vercel.
+The site is a Next.js server app and can be hosted on Vercel. There is no static `out/` export.
 
 1. Push the branch and open a pull request. Do not push directly to `main`.
-2. In Vercel, import the repository. Framework preset: Next.js. Build command: `npm run build`. No environment variables.
-3. `output: 'export'` writes `out/`. If the project asks for an output directory, set it to `out`.
+2. In Vercel, import the repository. Framework preset: Next.js. Build command: `npm run build`. Do not set the output directory to `out`.
+3. Set the same keys as `.env.example` in Vercel Environment Variables: `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `STRIPE_SECRET_KEY`, `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY`, `NEXT_PUBLIC_SITE_URL`.
+4. Set `NEXT_PUBLIC_SITE_URL` to the deployment origin, and add `<NEXT_PUBLIC_SITE_URL>/auth/callback` as the Supabase Google redirect URL.
+5. Run the specs migration on the Supabase project those keys point at.
 
 ## Stack
 
-Next.js (App Router), React, TypeScript, Tailwind CSS. Static export. Interactive pieces are client components. shadcn-style `Button` (`class-variance-authority`, Radix slot) is the shared control.
+Next.js (App Router), React, TypeScript, Tailwind CSS. Server build. Interactive pieces are client components. shadcn-style `Button` (`class-variance-authority`, Radix slot) is the shared control. Supabase Auth for Google sign-in. Stripe Checkout in test mode for Pro.
 
 ## 概要
 
-MedCode — 生物学 × AI ソフトウェア工場。Cellinone はイメージングの作業環境で、同じ工場がクリニックの記録を構成する。英語が既定で、ヘッダから日本語に切り替える。起動は `npm install` のあと `npm run dev`（ポート 3847）。`npm run build` は静的書き出しで `out/` を作る。大学ライセンスの金額幅（15,000〜40,000 米ドル）は説明用。機器台数は公開コアファシリティ一覧からの推計（2026年12月、294台）。
+MedCode — 生物学 × AI ソフトウェア工場。Cellinone はイメージングの作業環境で、同じ工場がクリニックの記録を構成する。英語が既定で、ヘッダから日本語に切り替える。起動は `.env.example` を `.env.local` にコピーしたあと `npm install`、`npm run dev`（ポート 3847）。`npm run build` は通常の Next.js サーバビルドで、`out/` への静的書き出しはしない。Pro は月額 $29〜$99 で、Stripe のテスト決済はその下限 $29。Lab / Clinic の年額（15,000〜40,000 米ドル）は説明用で、請求しない。機器台数は公開コアファシリティ一覧からの推計（2026年12月、294台）。仕様の保存はクライアント専用の `saveSpec({ kind: "lab" | "clinic", name, yaml })`。Google のリダイレクト URL は `<NEXT_PUBLIC_SITE_URL>/auth/callback`。

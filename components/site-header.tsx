@@ -1,14 +1,19 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
+import { AuthButton, type AuthStatus } from "@/components/auth-button";
 import { Mark } from "@/components/mark";
 import { Button } from "@/components/ui/button";
 import { useI18n } from "@/lib/i18n";
 import type { Lang } from "@/lib/copy";
+import { supabaseEnv } from "@/lib/supabase/env";
 
 export function SiteHeader() {
   const { t, lang, setLang } = useI18n();
   const [open, setOpen] = useState(false);
+  const [authStatus, setAuthStatus] = useState<AuthStatus>(
+    supabaseEnv() ? null : "unavailable",
+  );
   const menuId = useId();
   const buttonRef = useRef<HTMLButtonElement>(null);
   const firstLinkRef = useRef<HTMLAnchorElement>(null);
@@ -69,6 +74,7 @@ export function SiteHeader() {
 
         <div className="flex items-center gap-2">
           <LangSwitch lang={lang} setLang={setLang} label={t.lang.group} en={t.lang.en} ja={t.lang.ja} />
+          <AuthButton onStatus={setAuthStatus} />
           <Button asChild size="sm" className="hidden sm:inline-flex">
             <a href="#store">{t.headerCta}</a>
           </Button>
@@ -84,6 +90,11 @@ export function SiteHeader() {
           </button>
         </div>
       </div>
+      {authStatus ? (
+        <p role="status" className="border-t border-line px-5 py-2 text-sm leading-relaxed text-ink-soft">
+          {authStatus === "unavailable" ? t.account.unavailable : t.account.callbackError}
+        </p>
+      ) : null}
 
       {open ? (
         <div
