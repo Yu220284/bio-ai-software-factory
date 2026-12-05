@@ -1,0 +1,106 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #f4f1ea;
+  --color-sand: #e9e3d6;
+  --color-card: #fffcf7;
+  --color-ink: #16140f;
+  --color-ink-soft: #3a342c;
+  --color-muted: #5c564e;
+  --color-line: #ddd4c4;
+  --color-panel: #141610;
+  --color-cream: #f3efe4;
+  --color-cream-dim: #c9c3b4;
+  --color-phosphor: #0f6b50;
+  --color-phosphor-bright: #8fd9bf;
+  --color-signal: #8a4b12;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+  color-scheme: light;
+  background: var(--color-paper);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  text-rendering: optimizeLegibility;
+}
+
+html[lang="ja"] body {
+  font-family: var(--font-noto-jp), var(--font-geist-sans), ui-sans-serif, sans-serif;
+}
+
+.font-display {
+  font-family: var(--font-instrument), Georgia, "Times New Roman", serif;
+  font-weight: 400;
+}
+
+html[lang="ja"] .font-display {
+  font-family: var(--font-noto-jp), var(--font-geist-sans), sans-serif;
+  font-weight: 500;
+}
+
+.wordmark {
+  font-family: var(--font-instrument), Georgia, serif;
+  font-weight: 400;
+}
+
+.mono {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+html[lang="ja"] .mono {
+  font-family: var(--font-geist-mono), var(--font-noto-jp), ui-monospace, monospace;
+}
+
+.kicker {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 0.75rem;
+  line-height: 1.2;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-phosphor);
+}
+
+html[lang="ja"] .kicker {
+  font-family: var(--font-geist-mono), var(--font-noto-jp), ui-monospace, monospace;
+  letter-spacing: 0.12em;
+}
+
+.kicker-on-dark {
+  color: var(--color-phosphor-bright);
+}
+
+.panel-grid {
+  background-color: var(--color-panel);
+  background-image:
+    linear-gradient(to right, rgb(243 239 228 / 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(243 239 228 / 0.06) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-phosphor);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: #b7e2d2;
+  color: #16140f;
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+  accent-color: var(--color-phosphor);
+}
