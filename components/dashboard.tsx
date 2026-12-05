@@ -1,5 +1,10 @@
 "use client";
 
+// Vercel share link to the live Cellinone app (valid until 2026-12-11 JST).
+const CELLINONE_APP_URL =
+  process.env.NEXT_PUBLIC_CELLINONE_APP_URL ??
+  "https://cellinone-anqmbgqlr-yus-projects-fd204fc6.vercel.app/?_vercel_share=LMVTVZnrNby3UztXfGYlUfrRTttrYT4v";
+
 import { useEffect, useRef, useState, useSyncExternalStore, type FormEvent } from "react";
 import { DictateButton } from "@/components/dictate-button";
 import { SaveSpecButton } from "@/components/save-spec-button";
@@ -68,6 +73,11 @@ export function Dashboard() {
   }
 
   function openCatalog(id: AppId) {
+    if (id === "cellinone") {
+      // Open the real Cellinone app, not the in-store sample workspace.
+      window.open(CELLINONE_APP_URL, "_blank", "noopener,noreferrer");
+      return;
+    }
     setOpen({ mode: "catalog", id });
   }
 
