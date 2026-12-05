@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState, useSyncExternalStore, type FormEvent } from "react";
+import { SaveSpecButton } from "@/components/save-spec-button";
 import { Button } from "@/components/ui/button";
 import {
   appIds,
@@ -192,6 +193,7 @@ export function Dashboard() {
                 <pre className="mono mt-4 max-h-80 max-w-full overflow-auto border border-cream/20 p-4 text-xs leading-relaxed text-cream">
                   {spec}
                 </pre>
+                <SaveSpecButton kind="lab" name={store.bespokeTitle} yaml={spec} tone="dark" />
               </div>
             ) : null}
           </form>

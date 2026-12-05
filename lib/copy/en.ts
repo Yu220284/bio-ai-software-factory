@@ -289,6 +289,33 @@ export const en = {
         "Maintain re-enters at intake when the core adds an instrument or an assay.",
     },
   },
+  account: {
+    signIn: "Sign in",
+    signInGoogle: "Sign in with Google",
+    signOut: "Sign out",
+    unavailable:
+      "Sign-in is not configured. Google sign-in needs the Supabase URL and anon key.",
+    callbackError: "Google sign-in did not complete.",
+    save: "Save spec",
+    saved: "Saved to your account.",
+    saveNeedsAuth: "Sign in with Google to save this spec.",
+    saveUnavailable: "Saving needs Supabase. The spec stays on this page.",
+    saveFailed: "The spec did not save.",
+  },
+  billing: {
+    checkout: "Start test checkout",
+    note: "Annual lab or clinic license. The published band is USD 15,000–40,000 and is illustrative. Stripe test mode uses the floor of that band. Nothing here is a paid customer.",
+    unavailable:
+      "Checkout is not configured. It needs a Stripe test secret key. Nothing was charged.",
+    liveRefused: "Checkout accepts a Stripe test secret key only. Nothing was charged.",
+    failed: "Checkout did not start.",
+    successTitle: "Checkout returned",
+    successBody:
+      "Stripe test mode sent the browser back here. This page does not record a payment. The annual band stays illustrative.",
+    cancelTitle: "Checkout canceled",
+    cancelBody: "No charge. The annual band on the plan stays illustrative.",
+    back: "Back to MedCode",
+  },
   products: {
     kicker: "Products",
     title: "Cellinone, and the clinic record.",
@@ -408,13 +435,58 @@ export const en = {
     platform: {
       title: "Platform",
       paragraphs: [
-        "MedCode is where a lab or a clinic combines the apps it runs. A monthly subscription stores large volumes of research data. The site chooses whether AI may use that data.",
+        "MedCode is where a lab or a clinic combines the apps it runs. Pro can store YAML specs in the cloud. Raw microscopy images and patient records stay in the building and are never used to train AI models.",
         "The agent that reads the need and creates semi-bespoke software runs on OpenAI tokens. Each app still deploys on premises.",
       ],
     },
     revenue: {
       title: "Revenue model",
-      banner: "Licensed per site, per year. The dollar band is illustrative.",
+      banner:
+        "Free and Pro are store plans. Stripe test checkout is the annual lab or clinic license, at the floor of the illustrative USD 15,000–40,000 band.",
+      privacy:
+        "Raw microscopy images and patient records stay in the building and are never used to train AI models, including on Free.",
+      tiers: [
+        {
+          id: "free",
+          name: "Free",
+          audience: "Community",
+          price: "$0",
+          points: [
+            "Ad-supported",
+            "Published and standard templates",
+            "Local execution only",
+            "Standard agent cap",
+          ],
+          illustrative: "",
+        },
+        {
+          id: "pro",
+          name: "Pro",
+          audience: "Builder",
+          price: "$29–$99/month",
+          points: [
+            "Ad-free",
+            "Custom generation through the 8-agent factory",
+            "Higher agent limits",
+            "Cloud storage for YAML specs",
+          ],
+          illustrative: "",
+        },
+        {
+          id: "lab",
+          name: "Lab / Clinic",
+          audience: "Team",
+          price: "USD 15,000–$40,000/year per site",
+          points: [
+            "On-prem shared server",
+            "Row-level security",
+            "Air-gap",
+            "Audit logs",
+            "Maintenance when instruments or forms change",
+          ],
+          illustrative: "Illustrative. Test checkout uses the USD 15,000 floor of this band.",
+        },
+      ],
       rows: [
         {
           label: "University imaging lab",
