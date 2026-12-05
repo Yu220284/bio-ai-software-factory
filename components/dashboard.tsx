@@ -3,15 +3,14 @@
 import { useRef, useState, useSyncExternalStore, type FormEvent } from "react";
 import { SaveSpecButton } from "@/components/save-spec-button";
 import { Button } from "@/components/ui/button";
-import {
-  appIds,
-  equipmentIds,
-  specForRequest,
-  suggestApps,
-  type AppId,
-  type EquipmentId,
-} from "@/lib/catalog";
+import { appIds, equipmentIds, type EquipmentId } from "@/lib/catalog";
 import { useI18n } from "@/lib/i18n";
+import {
+  readRecommendResponse,
+  rulesRecommendation,
+  type RecommendResponse,
+  type RecommendSource,
+} from "@/lib/recommend";
 
 const SPLASH_KEY = "MedCode-splash";
 const SPLASH_EVENT = "MedCode-splash";
@@ -29,16 +28,26 @@ function subscribeSplash(onChange: () => void) {
   return () => window.removeEventListener(SPLASH_EVENT, onChange);
 }
 
+function SourceBadge({ source }: { source: RecommendSource }) {
+  const label = source === "openai" ? "AI-generated" : "rule-based";
+  return (
+    <span className="ml-2 inline-block border border-cream/30 px-1.5 py-0.5 align-middle text-xs font-normal text-cream-dim">
+      {label}
+    </span>
+  );
+}
+
 export function Dashboard() {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const store = t.store;
   const splashHiddenNow = useSyncExternalStore(subscribeSplash, splashHidden, () => false);
   const [dismissed, setDismissed] = useState(false);
   const scroller = useRef<HTMLDivElement>(null);
   const [needs, setNeeds] = useState("");
   const [equipment, setEquipment] = useState<EquipmentId>("evident");
-  const [results, setResults] = useState<AppId[] | null>(null);
-  const [spec, setSpec] = useState<string | null>(null);
+  const [pending, setPending] = useState(false);
+  const [payload, setPayload] = useState<RecommendResponse | null>(null);
+  const [specOpen, setSpecOpen] = useState(false);
 
   function enter() {
     try {
@@ -60,15 +69,29 @@ export function Dashboard() {
     });
   }
 
-  function onSearch(event: FormEvent) {
+  async function onSearch(event: FormEvent) {
     event.preventDefault();
-    const matches = suggestApps(needs, equipment);
-    setResults(matches);
-    setSpec(null);
+    setPending(true);
+    setPayload(null);
+    setSpecOpen(false);
+    const local = rulesRecommendation(needs, equipment, lang, false);
+    try {
+      const response = await fetch("/api/recommend", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ needs, equipment, lang }),
+      });
+      const data: unknown = await response.json();
+      setPayload(readRecommendResponse(data) ?? local);
+    } catch {
+      setPayload(local);
+    } finally {
+      setPending(false);
+    }
   }
 
   function onBespoke() {
-    setSpec(specForRequest(needs, equipment, t.demo));
+    setSpecOpen(true);
   }
 
   return (
@@ -125,6 +148,7 @@ export function Dashboard() {
           <form
             id="search"
             className="scroll-mt-24 mt-14 grid gap-4 border border-cream/20 bg-panel/60 p-5 md:p-8"
+            aria-busy={pending}
             onSubmit={onSearch}
           >
             <div>
@@ -155,22 +179,32 @@ export function Dashboard() {
               </select>
             </label>
             <div>
-              <Button type="submit" variant="inverse">
+              <Button type="submit" variant="inverse" disabled={pending}>
                 {store.search}
               </Button>
             </div>
             <p className="text-xs leading-relaxed text-phosphor-bright">{store.openai}</p>
 
-            {results ? (
+            {pending ? (
+              <p className="text-sm text-cream-dim" role="status">
+                {store.loading}
+              </p>
+            ) : null}
+
+            {payload && !pending ? (
               <div aria-live="polite">
-                <h3 className="text-sm font-medium text-cream">{store.resultsTitle}</h3>
-                {results.length > 0 ? (
+                <h3 className="text-sm font-medium text-cream">
+                  {store.resultsTitle}
+                  <SourceBadge source={payload.source} />
+                </h3>
+                {payload.items.length > 0 ? (
                   <ul className="mt-3 grid gap-3 sm:grid-cols-2">
-                    {results.map((id) => (
-                      <li key={id} className="border border-cream/20 px-4 py-3">
-                        <p className="font-medium text-cream">{store.apps[id].name}</p>
+                    {payload.items.map((item) => (
+                      <li key={item.id} className="border border-cream/20 px-4 py-3">
+                        <p className="font-medium text-cream">{store.apps[item.id].name}</p>
+                        <p className="mt-1 text-sm leading-relaxed text-cream-dim">{item.reason}</p>
                         <p className="mt-1 text-sm leading-relaxed text-cream-dim">
-                          {store.apps[id].blurb}
+                          {store.apps[item.id].blurb}
                         </p>
                       </li>
                     ))}
@@ -178,22 +212,27 @@ export function Dashboard() {
                 ) : (
                   <div className="mt-3">
                     <p className="text-sm text-cream-dim">{store.empty}</p>
-                    <Button type="button" variant="inverse" className="mt-4" onClick={onBespoke}>
-                      {store.bespoke}
-                    </Button>
+                    {specOpen ? null : (
+                      <Button type="button" variant="inverse" className="mt-4" onClick={onBespoke}>
+                        {store.bespoke}
+                      </Button>
+                    )}
                   </div>
                 )}
               </div>
             ) : null}
 
-            {spec ? (
+            {payload && specOpen && !pending ? (
               <div>
-                <h3 className="font-display text-2xl text-cream">{store.bespokeTitle}</h3>
+                <h3 className="font-display text-2xl text-cream">
+                  {store.bespokeTitle}
+                  <SourceBadge source={payload.source} />
+                </h3>
                 <p className="mt-2 text-sm leading-relaxed text-cream-dim">{store.bespokeLede}</p>
                 <pre className="mono mt-4 max-h-80 max-w-full overflow-auto border border-cream/20 p-4 text-xs leading-relaxed text-cream">
-                  {spec}
+                  {payload.spec}
                 </pre>
-                <SaveSpecButton kind="lab" name={store.bespokeTitle} yaml={spec} tone="dark" />
+                <SaveSpecButton kind="lab" name={store.bespokeTitle} yaml={payload.spec} tone="dark" />
               </div>
             ) : null}
           </form>

@@ -47,6 +47,7 @@ export const ja: Copy = {
       other: "その他の機器",
     },
     search: "ソフトウェアを提案",
+    loading: "提案しています…",
     resultsTitle: "提案されたアプリ",
     empty: "棚に、近いものはありません。",
     bespoke: "セミオーダーのアプリを作る",
