@@ -1,19 +1,26 @@
 "use client";
 
-import { useRef, useState, useSyncExternalStore, type FormEvent } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore, type FormEvent } from "react";
+import { DictateButton } from "@/components/dictate-button";
 import { SaveSpecButton } from "@/components/save-spec-button";
 import { Button } from "@/components/ui/button";
-import { appIds, equipmentIds, type EquipmentId } from "@/lib/catalog";
+import { Workspace } from "@/components/workspace";
+import { appIds, equipmentIds, type AppId, type EquipmentId } from "@/lib/catalog";
 import { useI18n } from "@/lib/i18n";
 import {
   readRecommendResponse,
   rulesRecommendation,
   type RecommendResponse,
-  type RecommendSource,
 } from "@/lib/recommend";
+import { gearFor, kindForApp, type WorkspaceKind } from "@/lib/workspace";
 
 const SPLASH_KEY = "MedCode-splash";
 const SPLASH_EVENT = "MedCode-splash";
+
+type OpenWorkspace =
+  | { mode: "catalog"; id: AppId }
+  | { mode: "custom"; title: string }
+  | null;
 
 function splashHidden(): boolean {
   try {
@@ -28,15 +35,6 @@ function subscribeSplash(onChange: () => void) {
   return () => window.removeEventListener(SPLASH_EVENT, onChange);
 }
 
-function SourceBadge({ source }: { source: RecommendSource }) {
-  const label = source === "openai" ? "AI-generated" : "rule-based";
-  return (
-    <span className="ml-2 inline-block border border-cream/30 px-1.5 py-0.5 align-middle text-xs font-normal text-cream-dim">
-      {label}
-    </span>
-  );
-}
-
 export function Dashboard() {
   const { t, lang } = useI18n();
   const store = t.store;
@@ -47,7 +45,7 @@ export function Dashboard() {
   const [equipment, setEquipment] = useState<EquipmentId>("evident");
   const [pending, setPending] = useState(false);
   const [payload, setPayload] = useState<RecommendResponse | null>(null);
-  const [specOpen, setSpecOpen] = useState(false);
+  const [open, setOpen] = useState<OpenWorkspace>(null);
 
   function enter() {
     try {
@@ -69,11 +67,28 @@ export function Dashboard() {
     });
   }
 
+  function openCatalog(id: AppId) {
+    setOpen({ mode: "catalog", id });
+  }
+
+  function openCustom(titleSource: string) {
+    const line = titleSource.trim().split("\n")[0]?.trim().slice(0, 48);
+    setOpen({
+      mode: "custom",
+      title: line || (lang === "ja" ? "この依頼のソフトウェア" : "Software for this order"),
+    });
+  }
+
+  useEffect(() => {
+    if (!open) return;
+    document.getElementById("workspace")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }, [open]);
+
   async function onSearch(event: FormEvent) {
     event.preventDefault();
     setPending(true);
     setPayload(null);
-    setSpecOpen(false);
+    setOpen(null);
     const local = rulesRecommendation(needs, equipment, lang, false);
     try {
       const response = await fetch("/api/recommend", {
@@ -82,17 +97,27 @@ export function Dashboard() {
         body: JSON.stringify({ needs, equipment, lang }),
       });
       const data: unknown = await response.json();
-      setPayload(readRecommendResponse(data) ?? local);
+      const next = readRecommendResponse(data) ?? local;
+      setPayload(next);
+      if (next.items.length === 0) openCustom(needs);
     } catch {
       setPayload(local);
+      if (local.items.length === 0) openCustom(needs);
     } finally {
       setPending(false);
     }
   }
 
-  function onBespoke() {
-    setSpecOpen(true);
-  }
+  const gear = gearFor(equipment);
+  const workspace =
+    open?.mode === "catalog"
+      ? {
+          kind: kindForApp(open.id) as WorkspaceKind,
+          title: store.apps[open.id].name,
+        }
+      : open?.mode === "custom"
+        ? { kind: "custom" as const, title: open.title }
+        : null;
 
   return (
     <>
@@ -137,10 +162,21 @@ export function Dashboard() {
             {appIds.map((id) => (
               <article
                 key={id}
-                className="w-64 shrink-0 snap-start border border-cream/20 bg-panel/70 p-5"
+                className="flex w-64 shrink-0 snap-start flex-col border border-cream/20 bg-panel/70 p-5"
               >
                 <h3 className="font-display text-2xl text-cream">{store.apps[id].name}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-cream-dim">{store.apps[id].blurb}</p>
+                <p className="mt-3 flex-1 text-sm leading-relaxed text-cream-dim">
+                  {store.apps[id].blurb}
+                </p>
+                <Button
+                  type="button"
+                  size="sm"
+                  variant="inverse"
+                  className="mt-4"
+                  onClick={() => openCatalog(id)}
+                >
+                  {store.use}
+                </Button>
               </article>
             ))}
           </div>
@@ -164,6 +200,12 @@ export function Dashboard() {
                 onChange={(event) => setNeeds(event.target.value)}
               />
             </label>
+            <DictateButton
+              lang={lang}
+              tone="dark"
+              copy={store}
+              onText={(text) => setNeeds((current) => joinText(current, text))}
+            />
             <label className="block text-sm text-cream">
               {store.makerLabel}
               <select
@@ -183,7 +225,6 @@ export function Dashboard() {
                 {store.search}
               </Button>
             </div>
-            <p className="text-xs leading-relaxed text-phosphor-bright">{store.openai}</p>
 
             {pending ? (
               <p className="text-sm text-cream-dim" role="status">
@@ -193,10 +234,7 @@ export function Dashboard() {
 
             {payload && !pending ? (
               <div aria-live="polite">
-                <h3 className="text-sm font-medium text-cream">
-                  {store.resultsTitle}
-                  <SourceBadge source={payload.source} />
-                </h3>
+                <h3 className="text-sm font-medium text-cream">{store.resultsTitle}</h3>
                 {payload.items.length > 0 ? (
                   <ul className="mt-3 grid gap-3 sm:grid-cols-2">
                     {payload.items.map((item) => (
@@ -206,38 +244,53 @@ export function Dashboard() {
                         <p className="mt-1 text-sm leading-relaxed text-cream-dim">
                           {store.apps[item.id].blurb}
                         </p>
+                        <Button
+                          type="button"
+                          size="sm"
+                          variant="inverse"
+                          className="mt-3"
+                          onClick={() => openCatalog(item.id)}
+                        >
+                          {store.use}
+                        </Button>
                       </li>
                     ))}
                   </ul>
                 ) : (
-                  <div className="mt-3">
-                    <p className="text-sm text-cream-dim">{store.empty}</p>
-                    {specOpen ? null : (
-                      <Button type="button" variant="inverse" className="mt-4" onClick={onBespoke}>
-                        {store.bespoke}
-                      </Button>
-                    )}
-                  </div>
+                  <p className="mt-3 text-sm leading-relaxed text-cream-dim">{store.created}</p>
                 )}
-              </div>
-            ) : null}
-
-            {payload && specOpen && !pending ? (
-              <div>
-                <h3 className="font-display text-2xl text-cream">
-                  {store.bespokeTitle}
-                  <SourceBadge source={payload.source} />
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-cream-dim">{store.bespokeLede}</p>
-                <pre className="mono mt-4 max-h-80 max-w-full overflow-auto border border-cream/20 p-4 text-xs leading-relaxed text-cream">
-                  {payload.spec}
-                </pre>
-                <SaveSpecButton kind="lab" name={store.bespokeTitle} yaml={payload.spec} tone="dark" />
+                <details className="mt-4">
+                  <summary className="cursor-pointer text-sm text-cream">{store.bespokeTitle}</summary>
+                  <p className="mt-2 text-sm leading-relaxed text-cream-dim">{store.bespokeLede}</p>
+                  <pre className="mono mt-4 max-h-80 max-w-full overflow-auto border border-cream/20 p-4 text-xs leading-relaxed text-cream">
+                    {payload.spec}
+                  </pre>
+                  <SaveSpecButton kind="lab" name={store.bespokeTitle} yaml={payload.spec} tone="dark" />
+                </details>
               </div>
             ) : null}
           </form>
+
+          {workspace ? (
+            <Workspace
+              kind={workspace.kind}
+              title={workspace.title}
+              format={gear.format}
+              maker={gear.maker}
+              order={needs.trim()}
+              lang={lang}
+              copy={store}
+              onClose={() => setOpen(null)}
+            />
+          ) : null}
         </div>
       </section>
     </>
   );
+}
+
+function joinText(current: string, extra: string): string {
+  const next = extra.trim();
+  if (!next) return current;
+  return current.trim() ? `${current.trim()} ${next}` : next;
 }

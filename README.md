@@ -1,6 +1,6 @@
 # MedCode
 
-**MedCode — Biology × AI Software Factory.** A store for lab and clinic software. The factory configures each app. The agent is described as using OpenAI tokens. This demo matches the catalog in the browser and does not call OpenAI.
+**MedCode — Biology × AI Software Factory.** A store for lab and clinic software. The factory configures each app. Suggestions run on the server. Cellinone opens as a workspace in the store. A request with no shelf match builds a workspace in that same layout. Dictation uses Soniox when `SONIOX_API_KEY` is set.
 
 Agents turn one laboratory’s or one clinic’s own workflow into on-prem software. Cellinone is the imaging workspace. The same factory configures the clinic record.
 
