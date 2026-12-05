@@ -5,7 +5,7 @@ import {
   type MakerId,
   type SensorId,
 } from "@/lib/lab";
-import type { Copy } from "@/lib/copy";
+import type { Copy, Lang } from "@/lib/copy";
 
 export const appIds = [
   "cellinone",
@@ -71,6 +71,25 @@ export function suggestApps(needs: string, equipment: EquipmentId): AppId[] {
     .sort((a, b) => b.score - a.score);
   const strong = ranked.filter((item) => item.score >= 2);
   return (strong.length > 0 ? strong : []).slice(0, 4).map((item) => item.id);
+}
+
+export function explainSuggestion(
+  id: AppId,
+  needs: string,
+  equipment: EquipmentId,
+  lang: Lang,
+): string {
+  const text = needs.toLowerCase();
+  const hit = keywords[id].find((word) => text.includes(word));
+  const boosted = equipment !== "other" && equipmentBoost[equipment].includes(id);
+  if (lang === "ja") {
+    if (hit) return `依頼の「${hit}」に一致。`;
+    if (boosted) return `選択した機器（${equipment}）に一致。`;
+    return "カタログの規則による。";
+  }
+  if (hit) return `Matched "${hit}" in the request.`;
+  if (boosted) return `Matches the ${equipment} microscope.`;
+  return "Included by the catalog rules.";
 }
 
 export function specForRequest(

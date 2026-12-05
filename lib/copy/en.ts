@@ -45,6 +45,7 @@ export const en = {
       other: "Other equipment",
     },
     search: "Suggest software",
+    loading: "Suggesting software…",
     resultsTitle: "Suggested apps",
     empty: "The shelf does not have a close match.",
     bespoke: "Create a semi-bespoke app",
