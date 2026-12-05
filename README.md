@@ -1,6 +1,3 @@
-Cellinone と Clinic EMR の個別紹介を取り除き、**Medisofts**（ソフトウェア工場本体）に焦点を当てて全体をすっきり整えた `README.md` です。そのままコピー＆ペーストして使えます。
-
-```markdown
 # Medisofts
 
 Marketing site for **Medisofts**, a Biology × AI Software Factory.
