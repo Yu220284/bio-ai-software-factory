@@ -13,8 +13,9 @@ export function SiteFooter() {
           <div className="max-w-md">
             <p className="flex items-center gap-2">
               <Mark className="size-6 text-phosphor-bright" />
-              <span className="wordmark text-2xl text-cream">Biofactory</span>
+              <span className="wordmark text-2xl text-cream">MedCode</span>
             </p>
+            <p className="mt-2 text-xs tracking-[0.08em] text-phosphor-bright uppercase">{t.descriptor}</p>
             <p className="mt-4 text-sm leading-relaxed text-cream-dim">{t.footer.workingName}</p>
           </div>
           <nav aria-label={t.primaryNav} className="flex flex-wrap gap-x-5 gap-y-2">

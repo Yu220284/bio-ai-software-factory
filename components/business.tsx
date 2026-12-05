@@ -20,9 +20,9 @@ export function Business() {
     <Section id="plan" tone="sand">
       <SectionIntro kicker={plan.kicker} title={plan.title} lede={plan.lede} />
 
-      <div className="mt-14 grid gap-12 lg:grid-cols-12">
-        <nav aria-label={plan.indexLabel} className="lg:col-span-3">
-          <ol className="flex gap-2 overflow-x-auto lg:sticky lg:top-24 lg:flex-col">
+      <div className="mt-14 grid min-w-0 gap-12 lg:grid-cols-12">
+        <nav aria-label={plan.indexLabel} className="min-w-0 lg:col-span-3">
+          <ol className="flex max-w-full gap-2 overflow-x-auto lg:sticky lg:top-24 lg:flex-col">
             {plan.sections.map((item, index) => (
               <li key={item.href}>
                 <a
@@ -39,7 +39,7 @@ export function Business() {
           </ol>
         </nav>
 
-        <div className="space-y-16 lg:col-span-9">
+        <div className="min-w-0 space-y-16 lg:col-span-9">
           <PlanBlock id="problem" title={plan.problem.title}>
             {plan.problem.paragraphs.map((paragraph) => (
               <p key={paragraph} className="text-base leading-relaxed text-ink-soft">
@@ -72,6 +72,14 @@ export function Business() {
 
           <PlanBlock id="gtm" title={plan.gtm.title}>
             {plan.gtm.paragraphs.map((paragraph) => (
+              <p key={paragraph} className="text-base leading-relaxed text-ink-soft">
+                {paragraph}
+              </p>
+            ))}
+          </PlanBlock>
+
+          <PlanBlock id="platform" title={plan.platform.title}>
+            {plan.platform.paragraphs.map((paragraph) => (
               <p key={paragraph} className="text-base leading-relaxed text-ink-soft">
                 {paragraph}
               </p>

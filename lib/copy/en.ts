@@ -1,7 +1,7 @@
 export const en = {
-  metaTitle: "Biofactory — Biology × AI Software Factory",
+  metaTitle: "MedCode — Biology × AI Software Factory",
   metaDescription:
-    "Agents that turn one laboratory’s or one clinic’s own workflow into on-prem software. Cellinone is the imaging workspace. The same factory configures the clinic record.",
+    "MedCode — Biology × AI Software Factory. A lab or a clinic combines the software it runs. The factory configures each app. The agent uses OpenAI tokens.",
   skip: "Skip to content",
   opensNew: "opens in a new tab",
   lang: {
@@ -10,21 +10,75 @@ export const en = {
     ja: "日本語",
   },
   nav: [
+    { href: "#store", label: "Store" },
+    { href: "#search", label: "Search" },
     { href: "#factory", label: "Factory" },
-    { href: "#demo", label: "Configure" },
-    { href: "#products", label: "Products" },
     { href: "#plan", label: "Plan" },
     { href: "#market", label: "Market" },
-    { href: "#team", label: "Team" },
   ],
   primaryNav: "Primary",
   menu: "Menu",
   close: "Close",
-  headerCta: "Configure a lab",
+  headerCta: "Open the store",
+  descriptor: "Biology × AI Software Factory",
+  store: {
+    splashKicker: "Biology × AI Software Factory",
+    splashLine: "Combine the software a lab or a clinic actually runs.",
+    enter: "Open the store",
+    kicker: "Store",
+    title: "The apps on your bench, in one store.",
+    lede: "MedCode is the shelf. You combine the software you need. The factory configures each app for the instrument and the workflow, and the data stays on premises.",
+    shelfLabel: "Registered software",
+    prev: "Previous apps",
+    next: "Next apps",
+    searchTitle: "Name the need and the equipment.",
+    searchLede:
+      "The agent suggests the apps that fit. Analysis and the creation of new software run on OpenAI tokens.",
+    needsLabel: "What you need",
+    needsPlaceholder: "Segment cells and measure ATP. Keep the raw files in the lab.",
+    makerLabel: "Microscope and equipment",
+    makers: {
+      evident: "Evident / Olympus · .oir",
+      zeiss: "Zeiss · .czi",
+      nikon: "Nikon · .nd2",
+      leica: "Leica · .lif",
+      other: "Other equipment",
+    },
+    search: "Suggest software",
+    resultsTitle: "Suggested apps",
+    empty: "The shelf does not have a close match.",
+    bespoke: "Create a semi-bespoke app",
+    bespokeTitle: "Semi-bespoke software",
+    bespokeLede:
+      "The factory writes the spec for this bench. OpenAI tokens run the analysis and the creation.",
+    openai:
+      "OpenAI tokens run the agent that analyses this request and creates the software.",
+    apps: {
+      cellinone: {
+        name: "Cellinone",
+        blurb: "Cell imaging on one screen. FV4000 .oir, Cellpose, FRET ratios, local analysis.",
+      },
+      emr: {
+        name: "Clinic EMR",
+        blurb: "The record for one clinic: visits, roles, forms, on premises.",
+      },
+      fret: {
+        name: "FRET ratios",
+        blurb: "ATeam for ATP and Laconic for lactate, on CFP/YFP.",
+      },
+      cellpose: {
+        name: "Cellpose",
+        blurb: "Cell and nucleus segmentation.",
+      },
+      czi: { name: "Zeiss reader", blurb: "The workspace configured for .czi." },
+      nd2: { name: "Nikon reader", blurb: "The workspace configured for .nd2." },
+      lif: { name: "Leica reader", blurb: "The workspace configured for .lif." },
+    },
+  },
   hero: {
-    kicker: "Biology × AI Software Factory",
+    kicker: "MedCode — Biology × AI Software Factory",
     title: "Ship the software one lab actually runs.",
-    lede: "Generic imaging tools and generic records are built for an average customer. Biofactory builds the system this lab, or this clinic, actually runs. Agents carry that workflow from spec through deployment, on premises.",
+    lede: "Generic imaging tools and generic records are built for an average customer. MedCode builds the system this lab, or this clinic, actually runs. Agents carry that workflow from spec through deployment, on premises.",
     primary: "Configure a lab",
     secondary: "See the pipeline",
     note: "Cellinone on the imaging bench. The same factory for the clinic record.",
@@ -146,7 +200,7 @@ export const en = {
     analysisNone: "Analysis graph empty. Reader and archive only.",
     sharingOn: "Sharing server: on the lab network.",
     sharingOff: "Sharing server: off.",
-    yamlComment: "Biofactory site spec.",
+    yamlComment: "MedCode site spec.",
     assertionsNone: "decode and archive only",
     traceTitle: "What each stage does with this spec",
     disclaimer: "Eight stages, one configuration, data on premises.",
@@ -304,6 +358,7 @@ export const en = {
       { href: "#solution", label: "Solution" },
       { href: "#gtm", label: "Go to market" },
       { href: "#revenue", label: "Revenue" },
+      { href: "#platform", label: "Platform" },
       { href: "#roadmap", label: "Roadmap" },
       { href: "#why-now", label: "Why now" },
     ],
@@ -317,7 +372,7 @@ export const en = {
     solution: {
       title: "Solution",
       paragraphs: [
-        "Biofactory intakes the site and runs it through agents for spec, design, code, test, review, deployment, operations, and maintenance. Research software is tailored per laboratory and per microscope: formats, sensors, analysis. The clinic record is tailored per clinic.",
+        "MedCode intakes the site and runs it through agents for spec, design, code, test, review, deployment, operations, and maintenance. Research software is tailored per laboratory and per microscope: formats, sensors, analysis. The clinic record is tailored per clinic.",
         "Deployment is on premises. Raw images and records stay in the building. Three current YC requests describe that same constraint.",
       ],
       rfsIntro: "YC Requests for Startups, Winter 2027 list.",
@@ -348,6 +403,13 @@ export const en = {
         "University bio-imaging labs come first. The buyer is the lab or the core facility. The license is annual, per lab, and includes factory updates when an instrument or an assay changes.",
         "Pilots are with universities in Singapore and California, where the founder has relationships.",
         "Clinics run on the same factory: one intake for the visit, the role, and the form, and a record that stays on premises.",
+      ],
+    },
+    platform: {
+      title: "Platform",
+      paragraphs: [
+        "MedCode is where a lab or a clinic combines the apps it runs. A monthly subscription stores large volumes of research data. The site chooses whether AI may use that data.",
+        "The agent that reads the need and creates semi-bespoke software runs on OpenAI tokens. Each app still deploys on premises.",
       ],
     },
     revenue: {

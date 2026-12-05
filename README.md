@@ -1,95 +1,82 @@
-# Medisofts
+# MedCode
 
-Marketing site for **Medisofts**, a Biology × AI Software Factory.
+**MedCode — Biology × AI Software Factory.** A store for lab and clinic software. The factory configures each app. The agent is described as using OpenAI tokens. This demo matches the catalog in the browser and does not call OpenAI.
 
-AI agents turn a single laboratory’s or clinic’s workflow into custom, on-premises software.
+Agents turn one laboratory’s or one clinic’s own workflow into on-prem software. Cellinone is the imaging workspace. The same factory configures the clinic record.
 
 ## Product
 
-No two labs or clinics share the exact same workflow. Generic SaaS forces teams to adapt to a vendor’s average customer, while traditional custom-built software is expensive, slow, and breaks the moment a microscope or intake form changes.
+Labs and clinics do not share one workflow. Generic software fits a vendor’s average customer. Software built for one site, scoped as a services project, is expensive, slow, and finished the day the microscope or the form changes.
 
-**Medisofts** takes a site’s specific workflow and runs it through an eight-agent pipeline:
+MedCode intakes the site and runs it through eight agents:
 
-1. **Intake** — capture the lab’s or clinic’s actual workflow
-2. **Design**
-3. **Build**
-4. **Test**
-5. **Review and security**
-6. **Deploy**
-7. **Operate**
-8. **Maintain**
+1. Intake — the lab’s or clinic’s own workflow
+2. Design
+3. Build
+4. Test
+5. Review and security
+6. Deploy
+7. Operate
+8. Maintain
 
-All deployments run on premises so raw images and patient records never leave the building. Three Y Combinator Requests for Startups (Winter 2027) highlight this exact shift: [AI for the Air-Gapped Economy](https://www.ycombinator.com/rfs#ai-for-the-air-gapped-economy) (Brad Flora), [Own Your Intelligence](https://www.ycombinator.com/rfs#own-your-intelligence) (Jon Xu), and [Vertical Foundation Models](https://www.ycombinator.com/rfs#vertical-foundation-models) (Diana Hu).
+Two product lines share that pipeline:
 
-**Configure a lab** generates a live site spec directly in the browser. Every microscope configuration defaults to on-premises deployment, maps the YAML `reader` to the native format (`.oir`, `.czi`, `.nd2`, `.lif`), and flags missing channels if a FRET ratio is selected without a CFP/YFP pair.
+- **Cellinone**, the imaging workspace, configured per microscope. Readers follow the file the instrument writes: `.oir`, `.czi`, `.nd2`, `.lif`. Cellpose, FRET ratios (ATeam, Laconic), exports, an assistant sidebar, and a local analysis server keep raw data in the lab. Public site: [cellinone.com](https://cellinone.com).
+- **Clinic EMR**, configured per clinic. Visits, roles, and forms in. An on-prem record out.
 
-Our go-to-market starts with university bio-imaging labs in Singapore and California on an annual per-lab license, then expands to clinics on the same factory pipeline.
+Deployment is on premises. Raw images and records stay in the building. Three YC Requests for Startups on the Winter 2027 list name that constraint: [AI for the Air-Gapped Economy](https://www.ycombinator.com/rfs#ai-for-the-air-gapped-economy) (Brad Flora), [Own Your Intelligence](https://www.ycombinator.com/rfs#own-your-intelligence) (Jon Xu), and [Vertical Foundation Models](https://www.ycombinator.com/rfs#vertical-foundation-models) (Diana Hu).
 
-## 概要
+**Configure a lab** writes the site spec in the browser. Every microscope uses the same on-prem status. The YAML `reader` is the format (`.oir`, `.czi`, `.nd2`, `.lif`). A FRET ratio without a CFP/YFP pair flags the missing channels.
 
-**Medisofts**（Biology × AI ソフトウェア工場）のマーケティングサイトです。AIエージェントが研究室やクリニックごとの独自ワークフローを読み取り、オンプレミスで動作する専用ソフトウェアを構築します。
+Go-to-market starts with university bio-imaging labs in Singapore and California, licensed per lab per year, then clinic records on the same factory.
 
-- **言語切り替え:** 英語がデフォルトで、ヘッダーから日本語に切り替えられます。
-- **データ注記:** 大学向けライセンスの価格帯（年額 15,000〜40,000 米ドル）は説明用の目安です。機器台数は公開されているコアファシリティ一覧をもとにした推計値です（2026年12月時点、計294台）。
-
----
-
-## Developer & Maintainer Notes
-
-> The sections below are for developers, contributors, and hackathon demo walkthroughs.
-
-### Run locally
+## Run locally
 
 ```bash
 npm install
 npm run dev
 ```
 
-Open [http://127.0.0.1:3847](http://127.0.0.1:3847). The dev server listens on port `3847` across all interfaces, and `allowedDevOrigins` includes `127.0.0.1` for proper hydration.
+Open [http://127.0.0.1:3847](http://127.0.0.1:3847). The dev server listens on port 3847, on all interfaces. `allowedDevOrigins` includes `127.0.0.1` so that URL can hydrate.
 
-Production build (static export, no backend server required):
+Production build (static export):
 
 ```bash
 npm run build
 ```
 
-Because `output: 'export'` is enabled, the build outputs static files to `out/`. You can preview it with any static file server:
+`output: 'export'` writes the site to `out/`. No environment variables. No backend. No secrets.
 
-```bash
-npx --yes serve out -p 3847
-```
+## Language
 
-No environment variables. No backend. No secrets.
+The page is English. The header switches to Japanese and stores the choice in `localStorage` under `medcode-lang`. Copy lives in `lib/copy/en.ts` and `lib/copy/ja.ts`.
 
-### Language & Copy
+## A 90-second click path
 
-The default language is English. Use the header toggle to switch to Japanese (stored in `localStorage` under `biofactory-lang`). All site copy lives in `lib/copy/en.ts` and `lib/copy/ja.ts`.
+1. Hero: “Ship the software one lab actually runs.”
+2. **Configure a lab**. Cellinone preset is `.oir`. **Zeiss FRET** switches the badge to `.czi`. The spec stays on premises for every maker.
+3. **Factory**, then **Review** — the data path.
+4. Cellinone, then the market bars: Singapore 34% Evident, California 46% Zeiss.
+5. Toggle **日本語**, then back to EN.
 
-### Demo Click Path (90 seconds)
+## Maintainer notes
 
-1. **Hero:** “Ship the software one lab actually runs.”
-2. **Configure a lab:** The default preset outputs `.oir`. Selecting **Zeiss FRET** switches the badge to `.czi`, while keeping the spec on premises for every maker.
-3. **Factory → Review:** Walk through the agent pipeline and data path.
-4. **Market:** View the core-facility market share bars (Singapore: 34% Evident; California: 46% Zeiss).
-5. **Language toggle:** Switch to **日本語**, then back to **EN**.
+The university license dollar band (USD 15,000–40,000) is illustrative. The instrument count — 294 instruments; Singapore 96 / 10 facilities; California 198 / 16 — is our estimate from public core facility lists, December 2026. It is not a TAM.
 
-### Data & Contact
+Contact on the page is Yu Iwase, Founder, Kitasato University: [github.com/Yu220284](https://github.com/Yu220284). The Cellinone link is [https://cellinone.com](https://cellinone.com) only.
 
-- The university license band (USD 15,000–40,000/year) is illustrative.
-- The instrument counts (294 instruments total; Singapore: 96 across 10 facilities; California: 198 across 16 facilities) are our December 2026 estimates based on public core-facility lists and do not represent a formal TAM.
-- Contact: Yu Iwase, Founder, Kitasato University — [github.com/Yu220284](https://github.com/Yu220284).
+## Deploy
 
-### Deploy (Vercel)
+The site is a static Next.js export and can be hosted on Vercel.
 
-The site is a static Next.js export and can be deployed directly to Vercel:
+1. Push the branch and open a pull request. Do not push directly to `main`.
+2. In Vercel, import the repository. Framework preset: Next.js. Build command: `npm run build`. No environment variables.
+3. `output: 'export'` writes `out/`. If the project asks for an output directory, set it to `out`.
 
-1. Push this repository to a GitHub account you control (use this GitHub URL for the hackathon submission).
-2. Import the repository in Vercel with **Framework Preset:** `Next.js`, **Build Command:** `npm run build`, and no environment variables.
-3. Since `output: 'export'` emits to `out/`, set the **Output Directory** to `out` if prompted.
-4. Deploy. The generated `*.vercel.app` URL is ready to share immediately, or you can attach a custom domain later.
+## Stack
 
-Note: `npm start` is not used for static exports—use the hosted site or serve `out/` locally as shown above.
+Next.js (App Router), React, TypeScript, Tailwind CSS. Static export. Interactive pieces are client components. shadcn-style `Button` (`class-variance-authority`, Radix slot) is the shared control.
 
-### Stack
+## 概要
 
-Next.js (App Router), React, TypeScript, and Tailwind CSS (static export). Interactive sections are client components, sharing a shadcn-style `Button` (`class-variance-authority`, Radix Slot).
+MedCode — 生物学 × AI ソフトウェア工場。Cellinone はイメージングの作業環境で、同じ工場がクリニックの記録を構成する。英語が既定で、ヘッダから日本語に切り替える。起動は `npm install` のあと `npm run dev`（ポート 3847）。`npm run build` は静的書き出しで `out/` を作る。大学ライセンスの金額幅（15,000〜40,000 米ドル）は説明用。機器台数は公開コアファシリティ一覧からの推計（2026年12月、294台）。

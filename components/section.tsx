@@ -21,7 +21,7 @@ export function Section({
         className,
       )}
     >
-      <div className="mx-auto w-full max-w-6xl">{children}</div>
+      <div className="mx-auto w-full min-w-0 max-w-6xl">{children}</div>
     </section>
   );
 }

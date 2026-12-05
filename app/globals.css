@@ -1,19 +1,19 @@
 @import "tailwindcss";
 
 @theme {
-  --color-paper: #f4f1ea;
-  --color-sand: #e9e3d6;
-  --color-card: #fffcf7;
-  --color-ink: #16140f;
-  --color-ink-soft: #3a342c;
-  --color-muted: #5c564e;
-  --color-line: #ddd4c4;
-  --color-panel: #141610;
-  --color-cream: #f3efe4;
-  --color-cream-dim: #c9c3b4;
-  --color-phosphor: #0f6b50;
-  --color-phosphor-bright: #8fd9bf;
-  --color-signal: #8a4b12;
+  --color-paper: #f3f7fb;
+  --color-sand: #e3eef3;
+  --color-card: #f8fbfd;
+  --color-ink: #0c2f4c;
+  --color-ink-soft: #1d4668;
+  --color-muted: #4d6a80;
+  --color-line: #d3e2ea;
+  --color-panel: #0b2e4a;
+  --color-cream: #f4f8fb;
+  --color-cream-dim: #c5d7e4;
+  --color-phosphor: #0e7a62;
+  --color-phosphor-bright: #7ddec4;
+  --color-signal: #0e5f86;
 }
 
 html {
@@ -85,9 +85,37 @@ html[lang="ja"] .kicker {
 .panel-grid {
   background-color: var(--color-panel);
   background-image:
-    linear-gradient(to right, rgb(243 239 228 / 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(243 239 228 / 0.06) 1px, transparent 1px);
+    linear-gradient(to right, rgb(125 222 196 / 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(125 222 196 / 0.08) 1px, transparent 1px);
   background-size: 56px 56px;
+}
+
+.dash-bg {
+  background: linear-gradient(120deg, #0b2e4a, #0e6b5c, #1667a8, #0b2e4a);
+  background-size: 280% 280%;
+  animation: MedCode-shift 18s ease-in-out infinite;
+}
+
+.splash-bg {
+  background: linear-gradient(145deg, #0b2e4a 0%, #0e7a62 55%, #1667a8 100%);
+}
+
+@keyframes MedCode-shift {
+  0% {
+    background-position: 0% 40%;
+  }
+  50% {
+    background-position: 100% 60%;
+  }
+  100% {
+    background-position: 0% 40%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dash-bg {
+    animation: none;
+  }
 }
 
 :focus-visible {

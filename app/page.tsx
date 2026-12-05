@@ -1,4 +1,5 @@
 import { Business } from "@/components/business";
+import { Dashboard } from "@/components/dashboard";
 import { Closing } from "@/components/closing";
 import { Configurator } from "@/components/configurator";
 import { Hero } from "@/components/hero";
@@ -13,6 +14,7 @@ export default function Home() {
     <>
       <SiteHeader />
       <main id="content">
+        <Dashboard />
         <Hero />
         <Pipeline />
         <Configurator />
