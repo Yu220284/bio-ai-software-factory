@@ -10,8 +10,8 @@ import {
 } from "react";
 import { copy, type Lang } from "@/lib/copy";
 
-const STORAGE_KEY = "biofactory-lang";
-const CHANGE_EVENT = "biofactory-lang";
+const STORAGE_KEY = "medcode-lang";
+const CHANGE_EVENT = "medcode-lang";
 
 let memory: Lang | null = null;
 

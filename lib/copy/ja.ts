@@ -1,9 +1,9 @@
 import type { Copy } from "@/lib/copy/en";
 
 export const ja: Copy = {
-  metaTitle: "Biofactory — 生物学 × AI ソフトウェア工場",
+  metaTitle: "MedCode — 生物学 × AI ソフトウェア工場",
   metaDescription:
-    "研究室またはクリニック自身の手順を、施設内で動くソフトウェアにするエージェント。Cellinone はイメージングの作業環境。同じ工場がクリニックの記録を構成する。",
+    "MedCode — 生物学 × AI ソフトウェア工場。研究室やクリニックが使うソフトウェアを組み合わせるストアです。工場が各アプリを構成します。エージェントは OpenAI のトークンで動きます。",
   skip: "本文へ進む",
   opensNew: "新しいタブで開く",
   lang: {
@@ -12,21 +12,75 @@ export const ja: Copy = {
     ja: "日本語",
   },
   nav: [
+    { href: "#store", label: "ストア" },
+    { href: "#search", label: "検索" },
     { href: "#factory", label: "工場" },
-    { href: "#demo", label: "構成" },
-    { href: "#products", label: "製品" },
     { href: "#plan", label: "計画" },
     { href: "#market", label: "市場" },
-    { href: "#team", label: "チーム" },
   ],
   primaryNav: "主要",
   menu: "メニュー",
   close: "閉じる",
-  headerCta: "ラボを構成する",
+  headerCta: "ストアを開く",
+  descriptor: "生物学 × AI ソフトウェア工場",
+  store: {
+    splashKicker: "生物学 × AI ソフトウェア工場",
+    splashLine: "研究室やクリニックが実際に動かすソフトウェアを、組み合わせる。",
+    enter: "ストアを開く",
+    kicker: "ストア",
+    title: "実験台のアプリを、一つのストアに。",
+    lede: "MedCode は棚です。必要なソフトウェアを組み合わせます。工場が、機器と手順に合わせて各アプリを構成し、データは施設内に残ります。",
+    shelfLabel: "登録ソフトウェア",
+    prev: "前のアプリ",
+    next: "次のアプリ",
+    searchTitle: "必要なことと、機器を書く。",
+    searchLede:
+      "エージェントが合うアプリを提案します。分析と、新しいソフトウェアの作成は、OpenAI のトークンで動きます。",
+    needsLabel: "必要なこと",
+    needsPlaceholder: "細胞を分け、ATP を測る。生ファイルは研究室に残す。",
+    makerLabel: "顕微鏡と機器",
+    makers: {
+      evident: "Evident / Olympus · .oir",
+      zeiss: "Zeiss · .czi",
+      nikon: "Nikon · .nd2",
+      leica: "Leica · .lif",
+      other: "その他の機器",
+    },
+    search: "ソフトウェアを提案",
+    resultsTitle: "提案されたアプリ",
+    empty: "棚に、近いものはありません。",
+    bespoke: "セミオーダーのアプリを作る",
+    bespokeTitle: "セミオーダーのソフトウェア",
+    bespokeLede:
+      "工場が、この実験台の仕様を書きます。分析と作成は OpenAI のトークンで動きます。",
+    openai:
+      "OpenAI のトークンが、この依頼を分析し、ソフトウェアを作るエージェントを動かします。",
+    apps: {
+      cellinone: {
+        name: "Cellinone",
+        blurb: "一つの画面の細胞イメージング。FV4000 の .oir、Cellpose、FRET 比、ローカル解析。",
+      },
+      emr: {
+        name: "クリニック EMR",
+        blurb: "一つのクリニックの記録。受診、役割、帳票。施設内。",
+      },
+      fret: {
+        name: "FRET 比",
+        blurb: "ATP の ATeam と乳酸の Laconic。CFP/YFP。",
+      },
+      cellpose: {
+        name: "Cellpose",
+        blurb: "細胞と核のセグメンテーション。",
+      },
+      czi: { name: "Zeiss リーダー", blurb: ".czi 向けに構成した作業環境。" },
+      nd2: { name: "Nikon リーダー", blurb: ".nd2 向けに構成した作業環境。" },
+      lif: { name: "Leica リーダー", blurb: ".lif 向けに構成した作業環境。" },
+    },
+  },
   hero: {
-    kicker: "生物学 × AI ソフトウェア工場",
+    kicker: "MedCode — 生物学 × AI ソフトウェア工場",
     title: "研究室が実際に動かすソフトウェアを届ける。",
-    lede: "汎用のイメージングツールも、汎用の記録も、平均的な顧客のために作られている。Biofactory は、この研究室、またはこのクリニックが実際に動かすシステムを作る。エージェントがその手順を、仕様から配備まで、施設内で運ぶ。",
+    lede: "汎用のイメージングツールも、汎用の記録も、平均的な顧客のために作られている。MedCode は、この研究室、またはこのクリニックが実際に動かすシステムを作る。エージェントがその手順を、仕様から配備まで、施設内で運ぶ。",
     primary: "ラボを構成する",
     secondary: "パイプラインを見る",
     note: "イメージングの実験台には Cellinone。クリニックの記録にも、同じ工場。",
@@ -147,7 +201,7 @@ export const ja: Copy = {
     analysisNone: "解析グラフは空。リーダーと保管のみ。",
     sharingOn: "共有サーバ: 研究室ネットワーク上。",
     sharingOff: "共有サーバ: オフ。",
-    yamlComment: "Biofactory の施設仕様。",
+    yamlComment: "MedCode の施設仕様。",
     assertionsNone: "復号と保管のみ",
     traceTitle: "各段階がこの仕様に対して行うこと",
     disclaimer: "8つの段階、一つの構成、データは施設内。",
@@ -234,6 +288,33 @@ export const ja: Copy = {
       maintain: "コアが機器やアッセイを足したとき、保守は取り込みから入る。",
     },
   },
+  account: {
+    signIn: "ログイン",
+    signInGoogle: "Google でログイン",
+    signOut: "ログアウト",
+    unavailable:
+      "ログインは未設定です。Google ログインには Supabase の URL と anon key が必要です。",
+    callbackError: "Google ログインは完了しませんでした。",
+    save: "仕様を保存",
+    saved: "アカウントに保存しました。",
+    saveNeedsAuth: "この仕様を保存するには、Google でログインします。",
+    saveUnavailable: "保存には Supabase が必要です。仕様はこのページに残ります。",
+    saveFailed: "仕様は保存されませんでした。",
+  },
+  billing: {
+    checkout: "テスト決済を始める",
+    note: "研究室またはクリニックの年額ライセンスです。公開している幅は 15,000〜40,000 米ドルで、説明用です。Stripe のテストモードはその下限を使います。ここには有料の顧客はいません。",
+    unavailable:
+      "決済は未設定です。Stripe のテスト用秘密鍵が必要です。請求は起きていません。",
+    liveRefused: "決済は Stripe のテスト用秘密鍵だけを受け付けます。請求は起きていません。",
+    failed: "決済は始まりませんでした。",
+    successTitle: "決済画面から戻りました",
+    successBody:
+      "Stripe のテストモードが、ブラウザをここに戻しました。このページは支払いを記録しません。年額の幅は説明用のままです。",
+    cancelTitle: "決済を取り消しました",
+    cancelBody: "請求はありません。計画に書いてある年額の幅は、説明用のままです。",
+    back: "MedCode に戻る",
+  },
   products: {
     kicker: "製品",
     title: "Cellinone と、クリニックの記録。",
@@ -303,6 +384,7 @@ export const ja: Copy = {
       { href: "#solution", label: "解決" },
       { href: "#gtm", label: "市場への入り方" },
       { href: "#revenue", label: "収益" },
+      { href: "#platform", label: "プラットフォーム" },
       { href: "#roadmap", label: "道筋" },
       { href: "#why-now", label: "なぜ今か" },
     ],
@@ -316,7 +398,7 @@ export const ja: Copy = {
     solution: {
       title: "解決",
       paragraphs: [
-        "Biofactory は施設を取り込み、仕様、設計、コード、テスト、レビュー、配備、運用、保守のエージェントに通す。研究用ソフトウェアは研究室ごと、顕微鏡ごとに仕立てる。形式、センサ、解析。クリニックの記録はクリニックごとに仕立てる。",
+        "MedCode は施設を取り込み、仕様、設計、コード、テスト、レビュー、配備、運用、保守のエージェントに通す。研究用ソフトウェアは研究室ごと、顕微鏡ごとに仕立てる。形式、センサ、解析。クリニックの記録はクリニックごとに仕立てる。",
         "配備は施設内である。生の画像と記録は建物の中に残る。YC の現在の依頼のうち三つが、同じ制約を描いている。",
       ],
       rfsIntro: "YC Requests for Startups、Winter 2027 の一覧。",
@@ -349,9 +431,61 @@ export const ja: Copy = {
         "クリニックは同じ工場で動く。受診、役割、帳票の取り込み一つと、施設内に残る記録。",
       ],
     },
+    platform: {
+      title: "プラットフォーム",
+      paragraphs: [
+        "MedCode は、研究室やクリニックが使うアプリを組み合わせる場所です。Pro は YAML 仕様をクラウドに置けます。顕微鏡の生画像と患者の記録は建物の中に残り、AI モデルの学習には使いません。",
+        "ニーズを読み、セミオーダーのソフトウェアを作るエージェントは、OpenAI のトークンで動きます。各アプリの配備は、施設内のままです。",
+      ],
+    },
     revenue: {
       title: "収益モデル",
-      banner: "施設ごと、年ごとのライセンス。金額の幅は説明用。",
+      banner:
+        "Free と Pro はストアのプランです。Stripe のテスト決済は、研究室またはクリニックの年額ライセンスで、説明用の 15,000〜40,000 米ドルの下限です。",
+      privacy:
+        "顕微鏡の生画像と患者の記録は建物の中に残り、Free を含めて、どのプランでも AI モデルの学習には使いません。",
+      tiers: [
+        {
+          id: "free",
+          name: "Free",
+          audience: "Community",
+          price: "$0",
+          points: [
+            "広告あり",
+            "公開済みの標準テンプレート",
+            "実行はローカルのみ",
+            "エージェント数は標準の上限",
+          ],
+          illustrative: "",
+        },
+        {
+          id: "pro",
+          name: "Pro",
+          audience: "Builder",
+          price: "$29〜$99/月",
+          points: [
+            "広告なし",
+            "8つのエージェントからなる工場でのカスタム生成",
+            "より高いエージェント上限",
+            "YAML 仕様のクラウド保存",
+          ],
+          illustrative: "",
+        },
+        {
+          id: "lab",
+          name: "Lab / Clinic",
+          audience: "Team",
+          price: "15,000〜40,000 米ドル/年・施設ごと",
+          points: [
+            "施設内の共有サーバ",
+            "行レベルセキュリティ",
+            "エアギャップ",
+            "監査ログ",
+            "機器や帳票が変わったときの保守",
+          ],
+          illustrative: "説明用。テスト決済は、この幅の下限 15,000 米ドルを使います。",
+        },
+      ],
       rows: [
         {
           label: "大学のイメージング研究室",

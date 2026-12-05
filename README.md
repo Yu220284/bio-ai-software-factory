@@ -1,95 +1,115 @@
-# Medisofts
+# MedCode
 
-Marketing site for **Medisofts**, a Biology × AI Software Factory.
+**MedCode — Biology × AI Software Factory.** A store for lab and clinic software. The factory configures each app. The agent is described as using OpenAI tokens. This demo matches the catalog in the browser and does not call OpenAI.
 
-AI agents turn a single laboratory’s or clinic’s workflow into custom, on-premises software.
+Agents turn one laboratory’s or one clinic’s own workflow into on-prem software. Cellinone is the imaging workspace. The same factory configures the clinic record.
 
 ## Product
 
-No two labs or clinics share the exact same workflow. Generic SaaS forces teams to adapt to a vendor’s average customer, while traditional custom-built software is expensive, slow, and breaks the moment a microscope or intake form changes.
+Labs and clinics do not share one workflow. Generic software fits a vendor’s average customer. Software built for one site, scoped as a services project, is expensive, slow, and finished the day the microscope or the form changes.
 
-**Medisofts** takes a site’s specific workflow and runs it through an eight-agent pipeline:
+MedCode intakes the site and runs it through eight agents:
 
-1. **Intake** — capture the lab’s or clinic’s actual workflow
-2. **Design**
-3. **Build**
-4. **Test**
-5. **Review and security**
-6. **Deploy**
-7. **Operate**
-8. **Maintain**
+1. Intake — the lab’s or clinic’s own workflow
+2. Design
+3. Build
+4. Test
+5. Review and security
+6. Deploy
+7. Operate
+8. Maintain
 
-All deployments run on premises so raw images and patient records never leave the building. Three Y Combinator Requests for Startups (Winter 2027) highlight this exact shift: [AI for the Air-Gapped Economy](https://www.ycombinator.com/rfs#ai-for-the-air-gapped-economy) (Brad Flora), [Own Your Intelligence](https://www.ycombinator.com/rfs#own-your-intelligence) (Jon Xu), and [Vertical Foundation Models](https://www.ycombinator.com/rfs#vertical-foundation-models) (Diana Hu).
+Two product lines share that pipeline:
 
-**Configure a lab** generates a live site spec directly in the browser. Every microscope configuration defaults to on-premises deployment, maps the YAML `reader` to the native format (`.oir`, `.czi`, `.nd2`, `.lif`), and flags missing channels if a FRET ratio is selected without a CFP/YFP pair.
+- **Cellinone**, the imaging workspace, configured per microscope. Readers follow the file the instrument writes: `.oir`, `.czi`, `.nd2`, `.lif`. Cellpose, FRET ratios (ATeam, Laconic), exports, an assistant sidebar, and a local analysis server keep raw data in the lab. Public site: [cellinone.com](https://cellinone.com).
+- **Clinic EMR**, configured per clinic. Visits, roles, and forms in. An on-prem record out.
 
-Our go-to-market starts with university bio-imaging labs in Singapore and California on an annual per-lab license, then expands to clinics on the same factory pipeline.
+Deployment is on premises. Raw images and records stay in the building. Three YC Requests for Startups on the Winter 2027 list name that constraint: [AI for the Air-Gapped Economy](https://www.ycombinator.com/rfs#ai-for-the-air-gapped-economy) (Brad Flora), [Own Your Intelligence](https://www.ycombinator.com/rfs#own-your-intelligence) (Jon Xu), and [Vertical Foundation Models](https://www.ycombinator.com/rfs#vertical-foundation-models) (Diana Hu).
 
-## 概要
+**Configure a lab** writes the site spec in the browser. Every microscope uses the same on-prem status. The YAML `reader` is the format (`.oir`, `.czi`, `.nd2`, `.lif`). A FRET ratio without a CFP/YFP pair flags the missing channels.
 
-**Medisofts**（Biology × AI ソフトウェア工場）のマーケティングサイトです。AIエージェントが研究室やクリニックごとの独自ワークフローを読み取り、オンプレミスで動作する専用ソフトウェアを構築します。
+Go-to-market starts with university bio-imaging labs in Singapore and California, licensed per lab per year, then clinic records on the same factory.
 
-- **言語切り替え:** 英語がデフォルトで、ヘッダーから日本語に切り替えられます。
-- **データ注記:** 大学向けライセンスの価格帯（年額 15,000〜40,000 米ドル）は説明用の目安です。機器台数は公開されているコアファシリティ一覧をもとにした推計値です（2026年12月時点、計294台）。
-
----
-
-## Developer & Maintainer Notes
-
-> The sections below are for developers, contributors, and hackathon demo walkthroughs.
-
-### Run locally
+## Run locally
 
 ```bash
 npm install
+cp .env.example .env.local
 npm run dev
 ```
 
-Open [http://127.0.0.1:3847](http://127.0.0.1:3847). The dev server listens on port `3847` across all interfaces, and `allowedDevOrigins` includes `127.0.0.1` for proper hydration.
+Open [http://127.0.0.1:3847](http://127.0.0.1:3847). The dev server listens on port 3847, on all interfaces. `allowedDevOrigins` includes `127.0.0.1` so that URL can hydrate.
 
-Production build (static export, no backend server required):
+`.env.local` is gitignored (`.env*.local`). Leave the values empty and the site still builds and runs. Sign-in and checkout then say they are not configured. No real secrets belong in the repo.
+
+Production build is a normal Next.js server build. It does not write a static `out/` directory.
 
 ```bash
 npm run build
+npm start
 ```
 
-Because `output: 'export'` is enabled, the build outputs static files to `out/`. You can preview it with any static file server:
+## Language
 
-```bash
-npx --yes serve out -p 3847
+The page is English. The header switches to Japanese and stores the choice in `localStorage` under `medcode-lang`. Copy lives in `lib/copy/en.ts` and `lib/copy/ja.ts`.
+
+## A 90-second click path
+
+1. Hero: “Ship the software one lab actually runs.”
+2. **Configure a lab**. Cellinone preset is `.oir`. **Zeiss FRET** switches the badge to `.czi`. The spec stays on premises for every maker.
+3. **Factory**, then **Review** — the data path.
+4. Cellinone, then the market bars: Singapore 34% Evident, California 46% Zeiss.
+5. Toggle **日本語**, then back to EN.
+
+## Maintainer notes
+
+Stripe test checkout uses the floor of the illustrative annual band (USD 15,000–40,000 per year, per site). The instrument count — 294 instruments; Singapore 96 / 10 facilities; California 198 / 16 — is our estimate from public core facility lists, December 2026. It is not a TAM.
+
+Contact on the page is Yu Iwase, Founder, Kitasato University: [github.com/Yu220284](https://github.com/Yu220284). The Cellinone link is [https://cellinone.com](https://cellinone.com) only.
+
+## Auth and saved specs
+
+Google sign-in uses Supabase Auth. The header shows sign-in and sign-out. If the Supabase URL or anon key is missing, the header says sign-in is not configured and does not throw.
+
+1. Copy `.env.example` to `.env.local`.
+2. Set `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY`.
+3. In the Supabase dashboard, enable the Google provider.
+4. Set the redirect URL to `<NEXT_PUBLIC_SITE_URL>/auth/callback`. Locally that is `http://127.0.0.1:3847/auth/callback`.
+5. Run `supabase/migrations/20261205082833_specs.sql` on that project (SQL editor or `supabase db push`). The table is `public.specs` (`lab` or `clinic`), with row level security so a signed-in user can select, insert, update, and delete only their own rows.
+
+`lib/specs.ts` exports a client-only helper:
+
+```ts
+saveSpec({ kind, name, yaml }: { kind: "lab" | "clinic"; name: string; yaml: string })
 ```
 
-No environment variables. No backend. No secrets.
+Call it from a Client Component. The dashboard semi-bespoke spec uses `saveSpec({ kind: "lab", name, yaml })`. A clinic configurator can later call `saveSpec({ kind: "clinic", name, yaml })`. Do not import it from a Server Component or a route handler.
 
-### Language & Copy
+Session refresh lives in `proxy.ts` (`export async function proxy`). It calls `supabase.auth.getClaims()`. If the Supabase URL or anon key is missing, the proxy returns `NextResponse.next()` and does not throw.
 
-The default language is English. Use the header toggle to switch to Japanese (stored in `localStorage` under `biofactory-lang`). All site copy lives in `lib/copy/en.ts` and `lib/copy/ja.ts`.
+## Checkout
 
-### Demo Click Path (90 seconds)
+`POST /api/checkout` opens Stripe Checkout in test mode for the annual lab or clinic license. The published band is USD 15,000–40,000 per year and is illustrative. The route sends inline `price_data` at the floor: 1,500,000 cents, USD, recurring yearly. The product name says illustrative / test mode.
 
-1. **Hero:** “Ship the software one lab actually runs.”
-2. **Configure a lab:** The default preset outputs `.oir`. Selecting **Zeiss FRET** switches the badge to `.czi`, while keeping the spec on premises for every maker.
-3. **Factory → Review:** Walk through the agent pipeline and data path.
-4. **Market:** View the core-facility market share bars (Singapore: 34% Evident; California: 46% Zeiss).
-5. **Language toggle:** Switch to **日本語**, then back to **EN**.
+- Set `STRIPE_SECRET_KEY` to a key that starts with `sk_test_`. Any other secret returns HTTP 400.
+- If `STRIPE_SECRET_KEY` is missing, the route returns HTTP 503 and the button says checkout is not configured.
+- `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY` is the matching test publishable key. This checkout creates the session on the server and redirects to Stripe, so the button does not load Stripe.js.
+- `NEXT_PUBLIC_SITE_URL` is the origin for the success and cancel URLs (`/billing/success`, `/billing/cancel`).
 
-### Data & Contact
+## Deploy
 
-- The university license band (USD 15,000–40,000/year) is illustrative.
-- The instrument counts (294 instruments total; Singapore: 96 across 10 facilities; California: 198 across 16 facilities) are our December 2026 estimates based on public core-facility lists and do not represent a formal TAM.
-- Contact: Yu Iwase, Founder, Kitasato University — [github.com/Yu220284](https://github.com/Yu220284).
+The site is a Next.js server app and can be hosted on Vercel. There is no static `out/` export.
 
-### Deploy (Vercel)
+1. Push the branch and open a pull request. Do not push directly to `main`.
+2. In Vercel, import the repository. Framework preset: Next.js. Build command: `npm run build`. Do not set the output directory to `out`.
+3. Set the same keys as `.env.example` in Vercel Environment Variables: `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `STRIPE_SECRET_KEY`, `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY`, `NEXT_PUBLIC_SITE_URL`.
+4. Set `NEXT_PUBLIC_SITE_URL` to the deployment origin, and add `<NEXT_PUBLIC_SITE_URL>/auth/callback` as the Supabase Google redirect URL.
+5. Run the specs migration on the Supabase project those keys point at.
 
-The site is a static Next.js export and can be deployed directly to Vercel:
+## Stack
 
-1. Push this repository to a GitHub account you control (use this GitHub URL for the hackathon submission).
-2. Import the repository in Vercel with **Framework Preset:** `Next.js`, **Build Command:** `npm run build`, and no environment variables.
-3. Since `output: 'export'` emits to `out/`, set the **Output Directory** to `out` if prompted.
-4. Deploy. The generated `*.vercel.app` URL is ready to share immediately, or you can attach a custom domain later.
+Next.js (App Router), React, TypeScript, Tailwind CSS. Server build. Interactive pieces are client components. shadcn-style `Button` (`class-variance-authority`, Radix slot) is the shared control. Supabase Auth for Google sign-in. Stripe Checkout in test mode for the annual license.
 
-Note: `npm start` is not used for static exports—use the hosted site or serve `out/` locally as shown above.
+## 概要
 
-### Stack
-
-Next.js (App Router), React, TypeScript, and Tailwind CSS (static export). Interactive sections are client components, sharing a shadcn-style `Button` (`class-variance-authority`, Radix Slot).
+MedCode — 生物学 × AI ソフトウェア工場。Cellinone はイメージングの作業環境で、同じ工場がクリニックの記録を構成する。英語が既定で、ヘッダから日本語に切り替える。起動は `.env.example` を `.env.local` にコピーしたあと `npm install`、`npm run dev`（ポート 3847）。`npm run build` は通常の Next.js サーバビルドで、`out/` への静的書き出しはしない。Stripe のテスト決済は、説明用の年額（15,000〜40,000 米ドル）の下限 15,000 米ドルです。機器台数は公開コアファシリティ一覧からの推計（2026年12月、294台）。仕様の保存はクライアント専用の `saveSpec({ kind: "lab" | "clinic", name, yaml })`。Google のリダイレクト URL は `<NEXT_PUBLIC_SITE_URL>/auth/callback`。

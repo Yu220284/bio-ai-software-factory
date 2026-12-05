@@ -1,17 +1,28 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
+import { AuthButton, type AuthStatus } from "@/components/auth-button";
 import { Mark } from "@/components/mark";
 import { Button } from "@/components/ui/button";
 import { useI18n } from "@/lib/i18n";
 import type { Lang } from "@/lib/copy";
+import { supabaseEnv } from "@/lib/supabase/env";
 
 export function SiteHeader() {
   const { t, lang, setLang } = useI18n();
   const [open, setOpen] = useState(false);
+  const [authStatus, setAuthStatus] = useState<AuthStatus>(
+    supabaseEnv() ? null : "unavailable",
+  );
   const menuId = useId();
   const buttonRef = useRef<HTMLButtonElement>(null);
   const firstLinkRef = useRef<HTMLAnchorElement>(null);
+
+  useEffect(() => {
+    const onHash = () => setOpen(false);
+    window.addEventListener("hashchange", onHash);
+    return () => window.removeEventListener("hashchange", onHash);
+  }, []);
 
   useEffect(() => {
     if (!open) return;
@@ -45,7 +56,8 @@ export function SiteHeader() {
       <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-4 px-5 md:px-8">
         <a href="#top" className="flex items-center gap-2 text-ink">
           <Mark className="size-6 text-phosphor" />
-          <span className="wordmark text-xl leading-none">Biofactory</span>
+          <span className="wordmark text-xl leading-none">MedCode</span>
+          <span className="hidden text-xs text-muted md:inline">{t.descriptor}</span>
         </a>
 
         <nav aria-label={t.primaryNav} className="hidden items-center gap-5 lg:flex">
@@ -62,13 +74,14 @@ export function SiteHeader() {
 
         <div className="flex items-center gap-2">
           <LangSwitch lang={lang} setLang={setLang} label={t.lang.group} en={t.lang.en} ja={t.lang.ja} />
+          <AuthButton onStatus={setAuthStatus} />
           <Button asChild size="sm" className="hidden sm:inline-flex">
-            <a href="#demo">{t.headerCta}</a>
+            <a href="#store">{t.headerCta}</a>
           </Button>
           <button
             ref={buttonRef}
             type="button"
-            className="inline-flex h-11 items-center px-3 text-sm text-ink lg:hidden"
+            className="inline-flex h-11 shrink-0 items-center px-3 text-sm whitespace-nowrap text-ink lg:hidden"
             aria-expanded={open}
             aria-controls={menuId}
             onClick={() => setOpen((value) => !value)}
@@ -77,6 +90,11 @@ export function SiteHeader() {
           </button>
         </div>
       </div>
+      {authStatus ? (
+        <p role="status" className="border-t border-line px-5 py-2 text-sm leading-relaxed text-ink-soft">
+          {authStatus === "unavailable" ? t.account.unavailable : t.account.callbackError}
+        </p>
+      ) : null}
 
       {open ? (
         <div
@@ -96,7 +114,7 @@ export function SiteHeader() {
               </a>
             ))}
             <Button asChild className="mt-3 mb-2">
-              <a href="#demo" onClick={close}>
+              <a href="#store" onClick={close}>
                 {t.headerCta}
               </a>
             </Button>

@@ -1,6 +1,6 @@
 /** Public links. */
 export const site = {
-  name: "Biofactory",
+  name: "MedCode",
   github: "https://github.com/Yu220284",
   cellinone: "https://cellinone.com",
   rfs: {

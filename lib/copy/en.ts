@@ -1,7 +1,7 @@
 export const en = {
-  metaTitle: "Biofactory — Biology × AI Software Factory",
+  metaTitle: "MedCode — Biology × AI Software Factory",
   metaDescription:
-    "Agents that turn one laboratory’s or one clinic’s own workflow into on-prem software. Cellinone is the imaging workspace. The same factory configures the clinic record.",
+    "MedCode — Biology × AI Software Factory. A lab or a clinic combines the software it runs. The factory configures each app. The agent uses OpenAI tokens.",
   skip: "Skip to content",
   opensNew: "opens in a new tab",
   lang: {
@@ -10,21 +10,75 @@ export const en = {
     ja: "日本語",
   },
   nav: [
+    { href: "#store", label: "Store" },
+    { href: "#search", label: "Search" },
     { href: "#factory", label: "Factory" },
-    { href: "#demo", label: "Configure" },
-    { href: "#products", label: "Products" },
     { href: "#plan", label: "Plan" },
     { href: "#market", label: "Market" },
-    { href: "#team", label: "Team" },
   ],
   primaryNav: "Primary",
   menu: "Menu",
   close: "Close",
-  headerCta: "Configure a lab",
+  headerCta: "Open the store",
+  descriptor: "Biology × AI Software Factory",
+  store: {
+    splashKicker: "Biology × AI Software Factory",
+    splashLine: "Combine the software a lab or a clinic actually runs.",
+    enter: "Open the store",
+    kicker: "Store",
+    title: "The apps on your bench, in one store.",
+    lede: "MedCode is the shelf. You combine the software you need. The factory configures each app for the instrument and the workflow, and the data stays on premises.",
+    shelfLabel: "Registered software",
+    prev: "Previous apps",
+    next: "Next apps",
+    searchTitle: "Name the need and the equipment.",
+    searchLede:
+      "The agent suggests the apps that fit. Analysis and the creation of new software run on OpenAI tokens.",
+    needsLabel: "What you need",
+    needsPlaceholder: "Segment cells and measure ATP. Keep the raw files in the lab.",
+    makerLabel: "Microscope and equipment",
+    makers: {
+      evident: "Evident / Olympus · .oir",
+      zeiss: "Zeiss · .czi",
+      nikon: "Nikon · .nd2",
+      leica: "Leica · .lif",
+      other: "Other equipment",
+    },
+    search: "Suggest software",
+    resultsTitle: "Suggested apps",
+    empty: "The shelf does not have a close match.",
+    bespoke: "Create a semi-bespoke app",
+    bespokeTitle: "Semi-bespoke software",
+    bespokeLede:
+      "The factory writes the spec for this bench. OpenAI tokens run the analysis and the creation.",
+    openai:
+      "OpenAI tokens run the agent that analyses this request and creates the software.",
+    apps: {
+      cellinone: {
+        name: "Cellinone",
+        blurb: "Cell imaging on one screen. FV4000 .oir, Cellpose, FRET ratios, local analysis.",
+      },
+      emr: {
+        name: "Clinic EMR",
+        blurb: "The record for one clinic: visits, roles, forms, on premises.",
+      },
+      fret: {
+        name: "FRET ratios",
+        blurb: "ATeam for ATP and Laconic for lactate, on CFP/YFP.",
+      },
+      cellpose: {
+        name: "Cellpose",
+        blurb: "Cell and nucleus segmentation.",
+      },
+      czi: { name: "Zeiss reader", blurb: "The workspace configured for .czi." },
+      nd2: { name: "Nikon reader", blurb: "The workspace configured for .nd2." },
+      lif: { name: "Leica reader", blurb: "The workspace configured for .lif." },
+    },
+  },
   hero: {
-    kicker: "Biology × AI Software Factory",
+    kicker: "MedCode — Biology × AI Software Factory",
     title: "Ship the software one lab actually runs.",
-    lede: "Generic imaging tools and generic records are built for an average customer. Biofactory builds the system this lab, or this clinic, actually runs. Agents carry that workflow from spec through deployment, on premises.",
+    lede: "Generic imaging tools and generic records are built for an average customer. MedCode builds the system this lab, or this clinic, actually runs. Agents carry that workflow from spec through deployment, on premises.",
     primary: "Configure a lab",
     secondary: "See the pipeline",
     note: "Cellinone on the imaging bench. The same factory for the clinic record.",
@@ -146,7 +200,7 @@ export const en = {
     analysisNone: "Analysis graph empty. Reader and archive only.",
     sharingOn: "Sharing server: on the lab network.",
     sharingOff: "Sharing server: off.",
-    yamlComment: "Biofactory site spec.",
+    yamlComment: "MedCode site spec.",
     assertionsNone: "decode and archive only",
     traceTitle: "What each stage does with this spec",
     disclaimer: "Eight stages, one configuration, data on premises.",
@@ -235,6 +289,33 @@ export const en = {
         "Maintain re-enters at intake when the core adds an instrument or an assay.",
     },
   },
+  account: {
+    signIn: "Sign in",
+    signInGoogle: "Sign in with Google",
+    signOut: "Sign out",
+    unavailable:
+      "Sign-in is not configured. Google sign-in needs the Supabase URL and anon key.",
+    callbackError: "Google sign-in did not complete.",
+    save: "Save spec",
+    saved: "Saved to your account.",
+    saveNeedsAuth: "Sign in with Google to save this spec.",
+    saveUnavailable: "Saving needs Supabase. The spec stays on this page.",
+    saveFailed: "The spec did not save.",
+  },
+  billing: {
+    checkout: "Start test checkout",
+    note: "Annual lab or clinic license. The published band is USD 15,000–40,000 and is illustrative. Stripe test mode uses the floor of that band. Nothing here is a paid customer.",
+    unavailable:
+      "Checkout is not configured. It needs a Stripe test secret key. Nothing was charged.",
+    liveRefused: "Checkout accepts a Stripe test secret key only. Nothing was charged.",
+    failed: "Checkout did not start.",
+    successTitle: "Checkout returned",
+    successBody:
+      "Stripe test mode sent the browser back here. This page does not record a payment. The annual band stays illustrative.",
+    cancelTitle: "Checkout canceled",
+    cancelBody: "No charge. The annual band on the plan stays illustrative.",
+    back: "Back to MedCode",
+  },
   products: {
     kicker: "Products",
     title: "Cellinone, and the clinic record.",
@@ -304,6 +385,7 @@ export const en = {
       { href: "#solution", label: "Solution" },
       { href: "#gtm", label: "Go to market" },
       { href: "#revenue", label: "Revenue" },
+      { href: "#platform", label: "Platform" },
       { href: "#roadmap", label: "Roadmap" },
       { href: "#why-now", label: "Why now" },
     ],
@@ -317,7 +399,7 @@ export const en = {
     solution: {
       title: "Solution",
       paragraphs: [
-        "Biofactory intakes the site and runs it through agents for spec, design, code, test, review, deployment, operations, and maintenance. Research software is tailored per laboratory and per microscope: formats, sensors, analysis. The clinic record is tailored per clinic.",
+        "MedCode intakes the site and runs it through agents for spec, design, code, test, review, deployment, operations, and maintenance. Research software is tailored per laboratory and per microscope: formats, sensors, analysis. The clinic record is tailored per clinic.",
         "Deployment is on premises. Raw images and records stay in the building. Three current YC requests describe that same constraint.",
       ],
       rfsIntro: "YC Requests for Startups, Winter 2027 list.",
@@ -350,9 +432,61 @@ export const en = {
         "Clinics run on the same factory: one intake for the visit, the role, and the form, and a record that stays on premises.",
       ],
     },
+    platform: {
+      title: "Platform",
+      paragraphs: [
+        "MedCode is where a lab or a clinic combines the apps it runs. Pro can store YAML specs in the cloud. Raw microscopy images and patient records stay in the building and are never used to train AI models.",
+        "The agent that reads the need and creates semi-bespoke software runs on OpenAI tokens. Each app still deploys on premises.",
+      ],
+    },
     revenue: {
       title: "Revenue model",
-      banner: "Licensed per site, per year. The dollar band is illustrative.",
+      banner:
+        "Free and Pro are store plans. Stripe test checkout is the annual lab or clinic license, at the floor of the illustrative USD 15,000–40,000 band.",
+      privacy:
+        "Raw microscopy images and patient records stay in the building and are never used to train AI models, including on Free.",
+      tiers: [
+        {
+          id: "free",
+          name: "Free",
+          audience: "Community",
+          price: "$0",
+          points: [
+            "Ad-supported",
+            "Published and standard templates",
+            "Local execution only",
+            "Standard agent cap",
+          ],
+          illustrative: "",
+        },
+        {
+          id: "pro",
+          name: "Pro",
+          audience: "Builder",
+          price: "$29–$99/month",
+          points: [
+            "Ad-free",
+            "Custom generation through the 8-agent factory",
+            "Higher agent limits",
+            "Cloud storage for YAML specs",
+          ],
+          illustrative: "",
+        },
+        {
+          id: "lab",
+          name: "Lab / Clinic",
+          audience: "Team",
+          price: "USD 15,000–$40,000/year per site",
+          points: [
+            "On-prem shared server",
+            "Row-level security",
+            "Air-gap",
+            "Audit logs",
+            "Maintenance when instruments or forms change",
+          ],
+          illustrative: "Illustrative. Test checkout uses the USD 15,000 floor of this band.",
+        },
+      ],
       rows: [
         {
           label: "University imaging lab",
