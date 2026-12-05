@@ -303,18 +303,17 @@ export const en = {
     saveFailed: "The spec did not save.",
   },
   billing: {
-    checkout: "Start Pro test checkout",
-    note: "Pro is $29–$99 per month. Stripe test mode charges the $29 floor. The Lab / Clinic band, USD 15,000–40,000 per year, stays illustrative and is not charged. Nothing here is a paid customer.",
+    checkout: "Start test checkout",
+    note: "Annual lab or clinic license. The published band is USD 15,000–40,000 and is illustrative. Stripe test mode uses the floor of that band. Nothing here is a paid customer.",
     unavailable:
       "Checkout is not configured. It needs a Stripe test secret key. Nothing was charged.",
     liveRefused: "Checkout accepts a Stripe test secret key only. Nothing was charged.",
     failed: "Checkout did not start.",
     successTitle: "Checkout returned",
     successBody:
-      "Stripe test mode sent the browser back here. This page does not record a payment. Pro stays in the published $29–$99 per month band. The Lab / Clinic band stays illustrative.",
+      "Stripe test mode sent the browser back here. This page does not record a payment. The annual band stays illustrative.",
     cancelTitle: "Checkout canceled",
-    cancelBody:
-      "No charge. Pro stays in the published $29–$99 per month band. The Lab / Clinic band stays illustrative.",
+    cancelBody: "No charge. The annual band on the plan stays illustrative.",
     back: "Back to MedCode",
   },
   products: {
@@ -443,7 +442,7 @@ export const en = {
     revenue: {
       title: "Revenue model",
       banner:
-        "Free and Pro are the store plans. Lab / Clinic is an illustrative annual license, per site. Stripe test checkout is Pro only.",
+        "Free and Pro are store plans. Stripe test checkout is the annual lab or clinic license, at the floor of the illustrative USD 15,000–40,000 band.",
       privacy:
         "Raw microscopy images and patient records stay in the building and are never used to train AI models, including on Free.",
       tiers: [
@@ -485,7 +484,7 @@ export const en = {
             "Audit logs",
             "Maintenance when instruments or forms change",
           ],
-          illustrative: "Illustrative. This page does not charge this band.",
+          illustrative: "Illustrative. Test checkout uses the USD 15,000 floor of this band.",
         },
       ],
       rows: [

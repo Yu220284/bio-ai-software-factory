@@ -110,7 +110,7 @@ export function Business() {
                     ))}
                   </ul>
                   <p className="mt-4 text-sm leading-relaxed text-ink-soft">{plan.revenue.privacy}</p>
-                  {tier.id === "pro" ? (
+                  {tier.id === "lab" ? (
                     <div className="mt-4 border-t border-line pt-4">
                       <CheckoutButton />
                     </div>

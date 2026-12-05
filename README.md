@@ -63,7 +63,7 @@ The page is English. The header switches to Japanese and stores the choice in `l
 
 ## Maintainer notes
 
-Pro is the published band $29–$99 per month. Stripe test checkout charges the $29 floor of that band. The Lab / Clinic band (USD 15,000–40,000 per year, per site) is illustrative and is not charged. The instrument count — 294 instruments; Singapore 96 / 10 facilities; California 198 / 16 — is our estimate from public core facility lists, December 2026. It is not a TAM.
+Stripe test checkout uses the floor of the illustrative annual band (USD 15,000–40,000 per year, per site). The instrument count — 294 instruments; Singapore 96 / 10 facilities; California 198 / 16 — is our estimate from public core facility lists, December 2026. It is not a TAM.
 
 Contact on the page is Yu Iwase, Founder, Kitasato University: [github.com/Yu220284](https://github.com/Yu220284). The Cellinone link is [https://cellinone.com](https://cellinone.com) only.
 
@@ -89,11 +89,10 @@ Session refresh lives in `proxy.ts` (`export async function proxy`). It calls `s
 
 ## Checkout
 
-`POST /api/checkout` opens Stripe Checkout in test mode for the **Pro** plan. The published Pro band is $29–$99 per month. The route sends inline `price_data` at the floor: 2900 cents, USD, recurring monthly. The product name says illustrative / test mode.
+`POST /api/checkout` opens Stripe Checkout in test mode for the annual lab or clinic license. The published band is USD 15,000–40,000 per year and is illustrative. The route sends inline `price_data` at the floor: 1,500,000 cents, USD, recurring yearly. The product name says illustrative / test mode.
 
 - Set `STRIPE_SECRET_KEY` to a key that starts with `sk_test_`. Any other secret returns HTTP 400.
 - If `STRIPE_SECRET_KEY` is missing, the route returns HTTP 503 and the button says checkout is not configured.
-- The Lab / Clinic band (USD 15,000–40,000 per year) is illustrative copy. This route never charges it.
 - `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY` is the matching test publishable key. This checkout creates the session on the server and redirects to Stripe, so the button does not load Stripe.js.
 - `NEXT_PUBLIC_SITE_URL` is the origin for the success and cancel URLs (`/billing/success`, `/billing/cancel`).
 
@@ -109,8 +108,8 @@ The site is a Next.js server app and can be hosted on Vercel. There is no static
 
 ## Stack
 
-Next.js (App Router), React, TypeScript, Tailwind CSS. Server build. Interactive pieces are client components. shadcn-style `Button` (`class-variance-authority`, Radix slot) is the shared control. Supabase Auth for Google sign-in. Stripe Checkout in test mode for Pro.
+Next.js (App Router), React, TypeScript, Tailwind CSS. Server build. Interactive pieces are client components. shadcn-style `Button` (`class-variance-authority`, Radix slot) is the shared control. Supabase Auth for Google sign-in. Stripe Checkout in test mode for the annual license.
 
 ## 概要
 
-MedCode — 生物学 × AI ソフトウェア工場。Cellinone はイメージングの作業環境で、同じ工場がクリニックの記録を構成する。英語が既定で、ヘッダから日本語に切り替える。起動は `.env.example` を `.env.local` にコピーしたあと `npm install`、`npm run dev`（ポート 3847）。`npm run build` は通常の Next.js サーバビルドで、`out/` への静的書き出しはしない。Pro は月額 $29〜$99 で、Stripe のテスト決済はその下限 $29。Lab / Clinic の年額（15,000〜40,000 米ドル）は説明用で、請求しない。機器台数は公開コアファシリティ一覧からの推計（2026年12月、294台）。仕様の保存はクライアント専用の `saveSpec({ kind: "lab" | "clinic", name, yaml })`。Google のリダイレクト URL は `<NEXT_PUBLIC_SITE_URL>/auth/callback`。
+MedCode — 生物学 × AI ソフトウェア工場。Cellinone はイメージングの作業環境で、同じ工場がクリニックの記録を構成する。英語が既定で、ヘッダから日本語に切り替える。起動は `.env.example` を `.env.local` にコピーしたあと `npm install`、`npm run dev`（ポート 3847）。`npm run build` は通常の Next.js サーバビルドで、`out/` への静的書き出しはしない。Stripe のテスト決済は、説明用の年額（15,000〜40,000 米ドル）の下限 15,000 米ドルです。機器台数は公開コアファシリティ一覧からの推計（2026年12月、294台）。仕様の保存はクライアント専用の `saveSpec({ kind: "lab" | "clinic", name, yaml })`。Google のリダイレクト URL は `<NEXT_PUBLIC_SITE_URL>/auth/callback`。

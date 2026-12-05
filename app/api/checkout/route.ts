@@ -3,11 +3,10 @@ import Stripe from "stripe";
 import { requestOrigin } from "@/lib/request-origin";
 
 /**
- * Floor of the published Pro band ($29–$99 per month).
- * The Lab / Clinic band (USD 15,000–40,000 per year) is illustrative copy
- * and is never sent to Stripe.
+ * Floor of the published illustrative annual band (USD 15,000–40,000).
+ * Test mode only. This is not a recorded customer.
  */
-const PRO_FLOOR_CENTS = 2_900;
+const ANNUAL_FLOOR_CENTS = 1_500_000;
 
 export async function POST(request: Request) {
   const secret = process.env.STRIPE_SECRET_KEY;
@@ -29,12 +28,12 @@ export async function POST(request: Request) {
           quantity: 1,
           price_data: {
             currency: "usd",
-            unit_amount: PRO_FLOOR_CENTS,
-            recurring: { interval: "month" },
+            unit_amount: ANNUAL_FLOOR_CENTS,
+            recurring: { interval: "year" },
             product_data: {
-              name: "MedCode Pro (illustrative, test mode)",
+              name: "MedCode annual license (illustrative, test mode)",
               description:
-                "Floor of the published $29–$99 per month Pro band. Stripe test mode. Not a live charge.",
+                "Floor of the published USD 15,000–40,000 per year band. Stripe test mode. Not a live charge.",
             },
           },
         },
