@@ -1,10 +1,5 @@
 "use client";
 
-// Vercel share link to the live Cellinone app (valid until 2026-12-11 JST).
-const CELLINONE_APP_URL =
-  process.env.NEXT_PUBLIC_CELLINONE_APP_URL ??
-  "https://cellinone-anqmbgqlr-yus-projects-fd204fc6.vercel.app/?_vercel_share=LMVTVZnrNby3UztXfGYlUfrRTttrYT4v";
-
 import { useEffect, useRef, useState, useSyncExternalStore, type FormEvent } from "react";
 import { DictateButton } from "@/components/dictate-button";
 import { SaveSpecButton } from "@/components/save-spec-button";
@@ -17,7 +12,12 @@ import {
   rulesRecommendation,
   type RecommendResponse,
 } from "@/lib/recommend";
+import { site } from "@/lib/site";
 import { gearFor, kindForApp, type WorkspaceKind } from "@/lib/workspace";
+
+// The live Cellinone app. Set NEXT_PUBLIC_CELLINONE_APP_URL to its production URL;
+// without it the store opens cellinone.com. Vercel share links expire, so none is hard-coded here.
+const CELLINONE_APP_URL = process.env.NEXT_PUBLIC_CELLINONE_APP_URL?.trim() || site.cellinone;
 
 const SPLASH_KEY = "MedCode-splash";
 const SPLASH_EVENT = "MedCode-splash";

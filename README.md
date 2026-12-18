@@ -102,7 +102,7 @@ The site is a Next.js server app and can be hosted on Vercel. There is no static
 
 1. Push the branch and open a pull request. Do not push directly to `main`.
 2. In Vercel, import the repository. Framework preset: Next.js. Build command: `npm run build`. Do not set the output directory to `out`.
-3. Set the same keys as `.env.example` in Vercel Environment Variables: `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `STRIPE_SECRET_KEY`, `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY`, `NEXT_PUBLIC_SITE_URL`.
+3. Set the same keys as `.env.example` in Vercel Environment Variables: `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `STRIPE_SECRET_KEY`, `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY`, `NEXT_PUBLIC_SITE_URL`, and `NEXT_PUBLIC_CELLINONE_APP_URL` (the live Cellinone app's production URL; empty opens cellinone.com).
 4. Set `NEXT_PUBLIC_SITE_URL` to the deployment origin, and add `<NEXT_PUBLIC_SITE_URL>/auth/callback` as the Supabase Google redirect URL.
 5. Run the specs migration on the Supabase project those keys point at.
 
